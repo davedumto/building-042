@@ -1,4 +1,6 @@
-import { decodeTopics, groupOf, type InquiryRecord } from "./inquiry";
+import { decodeTopics, groupOf, submittedTime, type InquiryRecord } from "./inquiry";
+import { REVENUE_RANGES, callName, isEmail, revenueLabel } from "./inquiry-fields";
+import { lagosDate } from "./lagos";
 import { INQUIRY_GROUPS } from "./site";
 import { normalizeWhatsapp } from "./validation";
 
@@ -10,12 +12,18 @@ export const ALL_TOPICS: string[] = INQUIRY_GROUPS.flatMap((g) => [...g.topics])
 
 export interface ResponseView {
   id: string;
+  draft: boolean; // saved but never sent
   name: string;
   email: string;
   phone: string | null; // as typed
   whatsapp: string | null; // E.164, only when the typed number can be messaged
   topics: string[];
   note: string | null;
+  revenueNow: string; // a REVENUE_RANGES value, "" when not answered
+  revenueNowLabel: string | null;
+  revenueGoalLabel: string | null;
+  help: string | null; // what they think will help
+  morning: boolean;
   daysAgo: number; // calendar days in Lagos; 0 is today
   sentAt: string; // ISO, for <time dateTime>
   timeLabel: string; // "6:09 pm"
@@ -23,7 +31,7 @@ export interface ResponseView {
   longDayLabel: string; // "Thu, 24 Dec 2026"
   greeting: string; // the draft both contact links open with
   whatsappHref: string | null;
-  emailHref: string;
+  emailHref: string | null;
 }
 
 /* ---------- preparing rows ---------- */
@@ -31,23 +39,20 @@ export interface ResponseView {
 const DAY_MS = 86_400_000;
 const TZ = "Africa/Lagos";
 
-const dateKey = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" });
 const timeFmt = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "numeric", minute: "2-digit", hour12: true });
 const dayFmt = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, day: "numeric", month: "short" });
 const longDayFmt = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, weekday: "short", day: "numeric", month: "short", year: "numeric" });
 
 // Calendar days between two moments as read on a Lagos calendar, never negative.
 export function lagosDaysAgo(then: Date, now: Date): number {
-  const days = (Date.parse(dateKey.format(now)) - Date.parse(dateKey.format(then))) / DAY_MS;
+  const days = (Date.parse(lagosDate(now)) - Date.parse(lagosDate(then))) / DAY_MS;
   return Math.max(0, Math.round(days));
 }
 
-const HONORIFIC = /^(mr|mrs|ms|miss|dr|prof|engr|chief|pastor|rev|barr)\.?$/i;
-
-export function greetingFor(fullName: string): string {
-  const [first, second] = fullName.trim().split(/\s+/);
-  const who = second && HONORIFIC.test(first) ? `${first} ${second}` : first;
-  return `Hi ${who}, thanks for filling in the Velu inquiry form.`;
+export function greetingFor(fullName: string, draft = false): string {
+  const who = callName(fullName);
+  const hello = who ? `Hi ${who}` : "Hi";
+  return draft ? `${hello}, you started the Velu inquiry form.` : `${hello}, thanks for filling in the Velu inquiry form.`;
 }
 
 export function whatsappLink(e164: string, message: string): string {
@@ -69,30 +74,46 @@ export function prettyPhone(e164: string): string {
 export function toResponseView(record: InquiryRecord & { id: string }, now: Date): ResponseView {
   const phone = record.whatsapp?.trim() || null;
   const whatsapp = phone ? normalizeWhatsapp(phone) : null;
-  const greeting = greetingFor(record.name);
+  const draft = record.status === "draft";
+  // When it was sent, or for a draft when it was last saved.
+  const at = submittedTime(record) ?? record.updatedAt ?? record.createdAt;
+  const greeting = greetingFor(record.name, draft);
   return {
     id: record.id,
-    name: record.name,
+    draft,
+    name: record.name.trim() || "No name yet",
     email: record.email,
     phone,
     whatsapp,
     topics: [...new Set(decodeTopics(record.topics))],
     note: record.notes?.trim() || null,
-    daysAgo: lagosDaysAgo(record.createdAt, now),
-    sentAt: record.createdAt.toISOString(),
-    timeLabel: timeFmt.format(record.createdAt),
-    dayLabel: dayFmt.format(record.createdAt),
-    longDayLabel: longDayFmt.format(record.createdAt),
+    revenueNow: record.revenueNow ?? "",
+    revenueNowLabel: revenueLabel(record.revenueNow),
+    revenueGoalLabel: revenueLabel(record.revenueGoal),
+    help: record.helpText?.trim() || null,
+    morning: record.morningOptIn,
+    daysAgo: lagosDaysAgo(at, now),
+    sentAt: at.toISOString(),
+    timeLabel: timeFmt.format(at),
+    dayLabel: dayFmt.format(at),
+    longDayLabel: longDayFmt.format(at),
     greeting,
     whatsappHref: whatsapp ? whatsappLink(whatsapp, greeting) : null,
-    emailHref: emailLink(record.email, greeting),
+    emailHref: isEmail(record.email) ? emailLink(record.email, greeting) : null,
   };
+}
+
+// Newest first by the time each row shows: when it was sent, or for a draft
+// when it was last saved. The list's day headings depend on this order.
+export function toResponseViews(records: (InquiryRecord & { id: string })[], now: Date): ResponseView[] {
+  return records.map((r) => toResponseView(r, now)).sort((a, b) => b.sentAt.localeCompare(a.sentAt));
 }
 
 /* ---------- filtering ---------- */
 
 export interface ResponseFilters {
   query: string;
+  status: "" | "submitted" | "draft";
   maxDaysAgo: number | null; // 1 = today only, 7 = the last 7 days
   topicKey: string; // "" for all, a topic label, or groupKey(title)
   onWhatsapp: boolean;
@@ -101,6 +122,7 @@ export interface ResponseFilters {
 
 export const NO_FILTERS: ResponseFilters = {
   query: "",
+  status: "",
   maxDaysAgo: null,
   topicKey: "",
   onWhatsapp: false,
@@ -128,7 +150,7 @@ export function fold(text: string): string {
 export function matchesSearch(row: ResponseView, query: string): boolean {
   const q = fold(query.trim());
   if (!q) return true;
-  const text = fold([row.name, row.email, row.phone ?? "", row.note ?? "", ...row.topics].join("\n"));
+  const text = fold([row.name, row.email, row.phone ?? "", row.note ?? "", row.help ?? "", ...row.topics].join("\n"));
   if (text.includes(q)) return true;
   // "0801 234" should also find a number stored as +234 801 234….
   if (!/^[\d\s()+-]{4,}$/.test(q)) return false;
@@ -141,6 +163,7 @@ export function matchesSearch(row: ResponseView, query: string): boolean {
 export function filterBase(rows: ResponseView[], filters: ResponseFilters): ResponseView[] {
   return rows.filter(
     (r) =>
+      (!filters.status || r.draft === (filters.status === "draft")) &&
       (filters.maxDaysAgo === null || r.daysAgo < filters.maxDaysAgo) &&
       (!filters.onWhatsapp || r.whatsapp !== null) &&
       (!filters.withNote || r.note !== null) &&
@@ -150,7 +173,12 @@ export function filterBase(rows: ResponseView[], filters: ResponseFilters): Resp
 
 export function hasActiveFilters(filters: ResponseFilters): boolean {
   return Boolean(
-    filters.query.trim() || filters.maxDaysAgo !== null || filters.topicKey || filters.onWhatsapp || filters.withNote,
+    filters.query.trim() ||
+      filters.status ||
+      filters.maxDaysAgo !== null ||
+      filters.topicKey ||
+      filters.onWhatsapp ||
+      filters.withNote,
   );
 }
 
@@ -222,6 +250,21 @@ export function isRelatedKey(barKey: string, filterKey: string): boolean {
   return false;
 }
 
+export interface RevenueDemand {
+  value: string;
+  label: string;
+  responses: number;
+  top: DemandItem[];
+}
+
+// The most wanted skills within each revenue range people picked.
+export function demandByRevenue(rows: ResponseView[], limit: number): RevenueDemand[] {
+  return REVENUE_RANGES.map(({ value, label }) => {
+    const group = rows.filter((r) => r.revenueNow === value);
+    return { value, label, responses: group.length, top: topDemand(topicDemand(group), limit, "") };
+  }).filter((r) => r.responses > 0);
+}
+
 /* ---------- list helpers ---------- */
 
 // The topic a list row shows: the one being filtered on, when there is one.
@@ -243,6 +286,7 @@ export function dayBucket(daysAgo: number): string {
   return daysAgo < 7 ? "Past 7 days" : "Earlier";
 }
 
+// For the "copy emails" button. Drafts are left out: they never pressed send.
 export function uniqueEmails(rows: ResponseView[]): string[] {
-  return [...new Set(rows.map((r) => r.email.toLowerCase()))];
+  return [...new Set(rows.filter((r) => !r.draft && isEmail(r.email)).map((r) => r.email.toLowerCase()))];
 }

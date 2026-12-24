@@ -25,6 +25,11 @@
 *.db
 *.db-journal
 
+# ---------- exported responses ----------
+# These hold people's names, emails and numbers, and this repository is public.
+*.csv
+*.dump
+
 # ---------- env / secrets ----------
 # Ignore all env files EXCEPT the committed template (.env.example).
 .env

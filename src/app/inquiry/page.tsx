@@ -16,10 +16,17 @@ export default function InquiryPage() {
           <span className="eyebrow">AI inquiry</span>
           <h1 className="display mt-6 max-w-3xl text-[clamp(2.5rem,6vw,4.5rem)]">What should Velu teach next?</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[color:var(--muted)]">
-            We are building the course around what people actually need. Pick
-            the skills that matter to you and tell us about your goals.
+            We aim to help you grow your business revenue 3–5x next year. It is
+            an aim, not a promise, and your answers shape how we work towards it.
           </p>
-          <div className="mt-16">
+          <figure className="card mt-10 max-w-2xl p-6" style={{ ["--card-accent" as string]: "var(--color-lime)" }}>
+            <blockquote className="text-lg leading-relaxed">
+              Hi, it&rsquo;s Amaka. I really want to know what you&rsquo;re struggling with and how
+              we can work on it. We won&rsquo;t run a class that doesn&rsquo;t teach what you need.
+            </blockquote>
+            <figcaption className="eyebrow mt-4">Amaka Asadu · Co-founder</figcaption>
+          </figure>
+          <div className="mt-12">
             <InquiryForm />
           </div>
         </section>

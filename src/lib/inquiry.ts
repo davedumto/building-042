@@ -1,3 +1,4 @@
+import { revenueLabel } from "./inquiry-fields";
 import { INQUIRY_GROUPS } from "./site";
 
 // Shared by the server action (write), the admin page and the CSV export
@@ -5,13 +6,19 @@ import { INQUIRY_GROUPS } from "./site";
 // never break the format.
 
 export const INQUIRY_CSV_HEADERS = [
+  "Status",
   "Submitted At (UTC)",
+  "Last Saved (UTC)",
   "Name",
   "Email",
   "WhatsApp",
+  "Revenue This Year",
+  "Goal For Next Year",
+  "What Will Help",
   "Topics",
   "Topic Groups",
   "Notes",
+  "Morning Emails",
 ];
 
 export interface InquiryRecord {
@@ -21,6 +28,13 @@ export interface InquiryRecord {
   whatsapp: string | null;
   topics: string; // JSON array
   notes: string | null;
+  status: string; // "draft" | "submitted"
+  submittedAt: Date | null;
+  updatedAt: Date | null;
+  revenueNow: string | null;
+  revenueGoal: string | null;
+  helpText: string | null;
+  morningOptIn: boolean;
 }
 
 export function encodeTopics(topics: string[]): string {
@@ -75,20 +89,31 @@ export function tallyTopics(records: InquiryRecord[]): TopicTally[] {
     );
 }
 
-// One row per person. Topics are joined with "; " so a spreadsheet cell
+// Rows from before drafts existed have no submittedAt; they were sent when made.
+export function submittedTime(r: Pick<InquiryRecord, "status" | "submittedAt" | "createdAt">): Date | null {
+  return r.status === "draft" ? null : (r.submittedAt ?? r.createdAt);
+}
+
+// One row per response. Topics are joined with "; " so a spreadsheet cell
 // reads cleanly and an AI agent can split them back out.
 export function inquiryCsvRows(records: InquiryRecord[]): (string | null)[][] {
   return records.map((r) => {
     const topics = decodeTopics(r.topics);
     const groups = [...new Set(topics.map(groupOf))];
     return [
-      r.createdAt.toISOString(),
+      r.status,
+      submittedTime(r)?.toISOString() ?? null,
+      (r.updatedAt ?? r.createdAt).toISOString(),
       r.name,
       r.email,
       r.whatsapp,
+      revenueLabel(r.revenueNow),
+      revenueLabel(r.revenueGoal),
+      r.helpText,
       topics.join("; "),
       groups.join("; "),
       r.notes,
+      r.morningOptIn ? "Yes" : "No",
     ];
   });
 }

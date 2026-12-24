@@ -21,7 +21,7 @@ export function ResponseDetail({ response: r, position, count, sameEmail, onBack
   const sentDay = r.daysAgo === 0 ? "today" : r.daysAgo === 1 ? "yesterday" : r.longDayLabel;
   const sent = (
     <>
-      Sent <time dateTime={r.sentAt}>{`${sentDay}, ${r.timeLabel}`}</time>
+      {r.draft ? "Draft, last saved" : "Sent"} <time dateTime={r.sentAt}>{`${sentDay}, ${r.timeLabel}`}</time>
     </>
   );
   const byGroup = [...INQUIRY_GROUPS.map((g) => g.title as string), "Other"]
@@ -83,10 +83,14 @@ export function ResponseDetail({ response: r, position, count, sameEmail, onBack
 
         <dl className={styles.contact}>
           <dt>Email</dt>
-          <dd>
-            <span>{r.email}</span>
-            {copyButton(r.email, "email")}
-          </dd>
+          {r.email ? (
+            <dd>
+              <span>{r.email}</span>
+              {copyButton(r.email, "email")}
+            </dd>
+          ) : (
+            <dd className={styles.muted}>Not given yet</dd>
+          )}
           <dt>WhatsApp</dt>
           {r.phone ? (
             <dd>
@@ -96,6 +100,12 @@ export function ResponseDetail({ response: r, position, count, sameEmail, onBack
           ) : (
             <dd className={styles.muted}>Not given</dd>
           )}
+          <dt>Revenue now</dt>
+          <dd className={r.revenueNowLabel ? "" : styles.muted}>{r.revenueNowLabel ?? "Not answered"}</dd>
+          <dt>Goal next year</dt>
+          <dd className={r.revenueGoalLabel ? "" : styles.muted}>{r.revenueGoalLabel ?? "Not answered"}</dd>
+          <dt>Morning emails</dt>
+          <dd>{r.morning ? "Yes" : "No"}</dd>
         </dl>
 
         <div className={styles.actions}>
@@ -110,17 +120,28 @@ export function ResponseDetail({ response: r, position, count, sameEmail, onBack
               {r.phone ? "Number can’t open in WhatsApp" : "No WhatsApp number"}
             </button>
           )}
-          <a className={r.whatsappHref ? styles.btn : `${styles.btn} ${styles.primary}`} href={r.emailHref}>
-            <Icon name="mail" />
-            Send email
-          </a>
+          {r.emailHref && (
+            <a className={r.whatsappHref ? styles.btn : `${styles.btn} ${styles.primary}`} href={r.emailHref}>
+              <Icon name="mail" />
+              Send email
+            </a>
+          )}
         </div>
         <p className={styles.hint}>
           {r.whatsappHref ? "Both open" : "Opens"} a draft: “{r.greeting}”
         </p>
 
         <section className={styles.section}>
-          <h3 className={styles.sectionTitle}>What they wrote</h3>
+          <h3 className={styles.sectionTitle}>What will help them get there</h3>
+          {r.help ? (
+            <blockquote className={styles.note}>{r.help}</blockquote>
+          ) : (
+            <p className={styles.muted}>Not answered.</p>
+          )}
+        </section>
+
+        <section className={styles.section}>
+          <h3 className={styles.sectionTitle}>Anything else</h3>
           {r.note ? (
             <blockquote className={styles.note}>{r.note}</blockquote>
           ) : (

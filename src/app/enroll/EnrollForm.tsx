@@ -69,7 +69,7 @@ export function EnrollForm() {
       </div>
       <div>
         <label htmlFor="whatsapp" className="eyebrow">WhatsApp number</label>
-        <input id="whatsapp" name="whatsapp" type="tel" autoComplete="tel" required className="field mt-3" placeholder="+234 …" />
+        <input id="whatsapp" name="whatsapp" type="tel" autoComplete="tel" required className="field mt-3" placeholder="Include your country code" />
       </div>
       <div>
         <label htmlFor="heardFrom" className="eyebrow">How did you hear about us? (optional)</label>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import {
+  demandByRevenue,
   groupDemand,
   isRelatedKey,
   summarize,
@@ -12,6 +13,7 @@ import {
 import styles from "./inbox.module.css";
 
 const TOP_N = 10;
+const TOP_PER_RANGE = 3;
 // With only a few responses, bars scaled to the largest count would all be
 // full width, so the scale never drops below this.
 const MIN_SCALE = 5;
@@ -20,11 +22,12 @@ interface Props {
   visible: ResponseView[]; // what the list shows, for the figures
   base: ResponseView[]; // the same without the topic filter, for the chart
   total: number;
+  morningCount: number; // unique addresses the morning email goes to
   topicKey: string;
   onPickTopic: (key: string) => void;
 }
 
-export function SummaryRail({ visible, base, total, topicKey, onPickTopic }: Props) {
+export function SummaryRail({ visible, base, total, morningCount, topicKey, onPickTopic }: Props) {
   const [by, setBy] = useState<"topics" | "groups">("topics");
   const [showAll, setShowAll] = useState(false);
 
@@ -35,7 +38,9 @@ export function SummaryRail({ visible, base, total, topicKey, onPickTopic }: Pro
     { label: "Last 7 days", value: summary.lastWeek, hint: null },
     { label: "On WhatsApp", value: summary.onWhatsapp, hint: share(summary.onWhatsapp) },
     { label: "Left a note", value: summary.withNote, hint: share(summary.withNote) },
+    { label: "Morning list", value: morningCount, hint: null },
   ];
+  const byRevenue = demandByRevenue(base, TOP_PER_RANGE);
 
   const items = by === "topics" ? topicDemand(base) : groupDemand(base);
   const scale = Math.max(MIN_SCALE, ...items.map((i) => i.count));
@@ -115,6 +120,34 @@ export function SummaryRail({ visible, base, total, topicKey, onPickTopic }: Pro
           </button>
         )}
       </section>
+
+      {byRevenue.length > 0 && (
+        <section className={`${styles.panel} ${styles.demand}`} aria-labelledby="revenue-heading">
+          <div className={styles.demandHead}>
+            <h2 id="revenue-heading" className={styles.heading}>By revenue this year</h2>
+          </div>
+          <p className={styles.demandSub}>Top {TOP_PER_RANGE} skills in each range</p>
+          <dl className={styles.ranges}>
+            {byRevenue.map((range) => (
+              <div key={range.value}>
+                <dt>
+                  {range.label} <small>{range.responses}</small>
+                </dt>
+                {range.top.length === 0 ? (
+                  <dd>No skills picked</dd>
+                ) : (
+                  range.top.map((item) => (
+                    <dd key={item.key}>
+                      <span>{item.label}</span>
+                      <span>{item.count}</span>
+                    </dd>
+                  ))
+                )}
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
     </aside>
   );
 }

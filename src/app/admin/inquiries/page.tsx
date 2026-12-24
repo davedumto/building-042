@@ -1,7 +1,8 @@
 import { redirect } from "next/navigation";
 import { isAuthed } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { toResponseView } from "@/lib/inquiry-dashboard";
+import { toResponseViews } from "@/lib/inquiry-dashboard";
+import { morningList } from "@/lib/morning-job";
 import { InquiryInbox } from "./InquiryInbox";
 
 export const dynamic = "force-dynamic";
@@ -11,8 +12,10 @@ export default async function InquiriesAdminPage() {
   if (!(await isAuthed())) redirect("/admin/login");
 
   let records;
+  let subscribers;
   try {
     records = await prisma.inquiry.findMany({ orderBy: { createdAt: "desc" } });
+    subscribers = await morningList(prisma);
   } catch (e) {
     console.error("[admin/inquiries] read failed:", e);
     return (
@@ -28,5 +31,5 @@ export default async function InquiriesAdminPage() {
 
   // Dates are formatted here, once, so server and browser show the same text.
   const now = new Date();
-  return <InquiryInbox rows={records.map((r) => toResponseView(r, now))} />;
+  return <InquiryInbox rows={toResponseViews(records, now)} morningCount={subscribers.length} />;
 }

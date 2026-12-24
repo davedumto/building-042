@@ -1,25 +1,14 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { COURSE, FOUNDERS, INQUIRY_GROUPS, MODULES, SITE } from "@/lib/site";
-
-const PILLARS = [
-  {
-    title: "Skills that matter",
-    body: "Not theory for its own sake. We teach the skills people use to earn, build and lead: marketing, branding and AI.",
-    accent: "var(--color-blue)",
-  },
-  {
-    title: "Taught by people doing the work",
-    body: "Our founders build for clients, brands and audiences every week. What we teach is what we use.",
-    accent: "var(--color-coral)",
-  },
-  {
-    title: "Built to create income",
-    body: "Every module ends with something you can use: a stronger offer, a sharper brand, a working automation, a way to earn.",
-    accent: "var(--color-violet)",
-  },
-];
+import { AccentCard, SectionHead, accentStyle } from "@/components/Sections";
+import { ProblemSection } from "@/components/ProblemSection";
+import { OutcomesSection } from "@/components/OutcomesSection";
+import { EdgeSection } from "@/components/EdgeSection";
+import { FaqSection } from "@/components/FaqSection";
+import { HeroSection } from "@/components/HeroSection";
+import { RevealGrid } from "@/components/RevealGrid";
+import { AUDIENCES, COURSE, MODULES, SERVICES, SITE, SKILLS } from "@/lib/site";
 
 export default function HomePage() {
   return (
@@ -27,108 +16,93 @@ export default function HomePage() {
       <SiteHeader />
 
       <main className="flex-1">
-        {/* ---------- HERO ---------- */}
-        <section className="container-page grid items-center gap-14 pb-20 pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:pt-24">
-          <div>
-            <span className="chip">Velu · Enugu</span>
-            <h1 className="display mt-7 text-[clamp(2.75rem,7vw,5.5rem)]">
-              Learn the skills that
-              <br />
-              <span className="bg-lime px-2">actually move you</span> forward.
-            </h1>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-[color:var(--muted)] sm:text-xl">
-              Velu exists to empower people with important, practical skills.
-              We start with the ones that matter most right now: marketing,
-              branding, and using AI to work smarter and build a real
-              advantage.
-            </p>
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <Link href="/enroll" className="btn btn-primary">
-                Join The AI Advantage <span aria-hidden="true">→</span>
-              </Link>
-              <a href="#founders" className="btn btn-secondary">
-                Meet the founders
-              </a>
-            </div>
-          </div>
+        <HeroSection />
 
-          <div className="card p-7" style={{ ["--card-accent" as string]: "var(--color-lime)" }}>
-            <p className="eyebrow">What we believe</p>
-            <ul className="mt-6 space-y-5">
-              {[
-                "Access to the best tools is not enough. You need the skill to use them.",
-                "AI is the biggest advantage available right now, and most people are not using it yet.",
-                "Learning should lead to income, not just certificates.",
-              ].map((line) => (
-                <li key={line} className="flex gap-4 text-lg leading-snug">
-                  <span aria-hidden="true" className="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-ink" />
-                  {line}
+        {/* ---------- TWO WAYS IN ---------- */}
+        <div className="container-page grid grid-cols-2 gap-3 pb-10 pt-2 sm:pb-20 sm:pt-4 md:gap-6">
+          <a href="#course" className="card card-hover block p-4 sm:p-8" style={accentStyle("var(--color-lime)")}>
+            <span className="eyebrow">Learn it</span>
+            <span className="mt-3 block text-lg font-semibold leading-tight sm:mt-4 sm:text-2xl">
+              {COURSE.title} <span aria-hidden="true">→</span>
+            </span>
+            <span className="mt-3 block leading-relaxed text-[color:var(--muted)] max-md:hidden">
+              A live online course in marketing, branding and AI.
+            </span>
+          </a>
+          <a href="#services" className="card card-hover block p-4 sm:p-8" style={accentStyle("var(--color-coral)")}>
+            <span className="eyebrow">Have it done</span>
+            <span className="mt-3 block text-lg font-semibold leading-tight sm:mt-4 sm:text-2xl">
+              Our services <span aria-hidden="true">→</span>
+            </span>
+            <span className="mt-3 block leading-relaxed text-[color:var(--muted)] max-md:hidden">
+              Strategy, websites, automation and writing, handled for you.
+            </span>
+          </a>
+        </div>
+
+        <ProblemSection />
+        <OutcomesSection />
+
+        {/* ---------- THREE SKILLS ---------- */}
+        <section className="border-t-2 border-ink bg-surface">
+          <div className="container-page section">
+            <SectionHead eyebrow="What we teach" title="Three skills. One outcome: income." />
+            <ul className="mt-8 grid grid-cols-2 gap-4 sm:mt-12 sm:gap-6 md:grid-cols-3">
+              {SKILLS.map((s, i) => {
+                // AI runs under the other two on a phone: it is the leverage across both.
+                const across = i === SKILLS.length - 1;
+                return (
+                  <li key={s.title} className={across ? "col-span-2 md:col-span-1" : ""}>
+                    <AccentCard {...s} half={!across} />
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed sm:mt-10 sm:text-lg">
+              Each module ends with something you can use that week, not just a certificate.
+            </p>
+          </div>
+        </section>
+
+        {/* ---------- BEGINNER OR EXPERIENCED ---------- */}
+        <section className="border-t-2 border-ink">
+          <div className="container-page section">
+            <SectionHead eyebrow="Who it is for" title="Whether you are starting out or already using AI" />
+            <ul className="mt-8 grid grid-cols-2 gap-4 sm:mt-12 sm:gap-8">
+              {AUDIENCES.map((a) => (
+                <li key={a.title}>
+                  <AccentCard {...a} half />
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
-
-        {/* ---------- ABOUT / PILLARS ---------- */}
-        <section id="about" className="border-t-2 border-ink bg-surface">
-          <div className="container-page section">
-            <span className="eyebrow">About Velu</span>
-            <h2 className="display mt-6 max-w-3xl text-[clamp(2rem,4.5vw,3.25rem)]">
-              We help people build the skills that open doors.
-            </h2>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[color:var(--muted)]">
-              Velu was born from a simple idea: talent is common, but the right
-              skills, taught well, change what people can do. We make those
-              skills accessible, and we keep the teaching grounded in real work.
+            <p className="mt-6 max-w-2xl text-base leading-relaxed sm:mt-10 sm:text-lg">
+              Either way, the goal is the same: work that gets seen, trusted and paid.
             </p>
-
-            <div className="mt-14 grid gap-6 md:grid-cols-3">
-              {PILLARS.map((p) => (
-                <div
-                  key={p.title}
-                  className="card card-hover p-7"
-                  style={{ ["--card-accent" as string]: p.accent }}
-                >
-                  <span className="font-mono text-sm" style={{ color: p.accent }} aria-hidden="true">◆</span>
-                  <h3 className="mt-5 text-2xl font-semibold leading-tight">{p.title}</h3>
-                  <p className="mt-4 leading-relaxed text-[color:var(--muted)]">{p.body}</p>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
 
-        {/* ---------- FOUNDERS ---------- */}
-        <section id="founders" className="border-t-2 border-ink">
-          <div className="container-page section">
-            <span className="eyebrow">The founders</span>
-            <h2 className="display mt-6 max-w-3xl text-[clamp(2rem,4.5vw,3.25rem)]">
-              Two builders. One mission.
-            </h2>
+        <EdgeSection />
 
-            <div className="mt-14 grid gap-10 md:grid-cols-2">
-              {FOUNDERS.map((f) => (
-                <article key={f.name} className="flex flex-col">
-                  <div className="portrait aspect-[4/5] w-full">
-                    {f.photo ? (
-                      <img src={f.photo} alt={f.name} className="h-full w-full object-cover object-top" />
-                    ) : (
-                      <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-paper p-8 text-center">
-                        <span className="font-mono text-xs uppercase tracking-[0.14em] text-[color:var(--label)]">
-                          Photo coming soon
-                        </span>
-                        <span className="text-2xl font-semibold">{f.name}</span>
-                      </div>
-                    )}
-                  </div>
-                  <h3 className="mt-8 text-3xl font-semibold tracking-tight">{f.name}</h3>
-                  <p className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-[color:var(--label)]">
-                    {f.role}
-                  </p>
-                  <p className="mt-5 leading-relaxed text-[color:var(--muted)]">{f.bio}</p>
-                </article>
+        {/* ---------- SERVICES ---------- */}
+        <section id="services" className="border-t-2 border-ink bg-surface">
+          <div className="container-page section">
+            <SectionHead
+              eyebrow="Services"
+              title="We also do the work for you."
+              intro="Velu is an agency as well as a classroom. If you would rather have it done than learn it, this is what we take on."
+            />
+            <ul className="mt-8 grid grid-cols-2 gap-4 sm:mt-12 sm:gap-8">
+              {SERVICES.map((s) => (
+                <li key={s.title}>
+                  <AccentCard {...s} half />
+                </li>
               ))}
-            </div>
+            </ul>
+            {SITE.contactLink && (
+              <a href={SITE.contactLink} className="btn btn-primary mt-8 w-full sm:mt-12 sm:w-auto">
+                Talk to us about your project <span aria-hidden="true">→</span>
+              </a>
+            )}
           </div>
         </section>
 
@@ -136,86 +110,64 @@ export default function HomePage() {
         <section id="course" className="border-t-2 border-ink bg-ink text-ink-inv">
           <div className="container-page section">
             <span className="eyebrow eyebrow--dark">The course</span>
-            <h2 className="display mt-6 max-w-4xl text-[clamp(2.25rem,5.5vw,4.25rem)]">
+            <h2 className="display mt-4 max-w-4xl text-[clamp(2.25rem,5.5vw,4.25rem)] sm:mt-6">
               {COURSE.title}
             </h2>
-            <p className="mt-5 max-w-2xl text-lg text-[color:var(--muted-inv)]">{COURSE.subtitle}</p>
+            <p className="mt-3 max-w-2xl text-base text-[color:var(--muted-inv)] sm:mt-5 sm:text-lg">{COURSE.subtitle}</p>
 
-            <div className="mt-14 grid gap-px overflow-hidden rounded-[28px] border-2 border-ink-inv/16 bg-ink-inv/16 md:grid-cols-2">
-              {MODULES.map((m, i) => (
-                <div key={m.title} className="bg-ink p-8">
-                  <span className="font-mono text-xs text-lime">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-4 text-xl font-semibold leading-snug">{m.title}</h3>
-                  <p className="mt-3 leading-relaxed text-[color:var(--muted-inv)]">{m.body}</p>
-                </div>
-              ))}
-            </div>
+            <RevealGrid
+              className="mt-6 grid grid-cols-2 gap-3 sm:mt-14 md:gap-px md:overflow-hidden md:rounded-[28px] md:border-2 md:border-ink-inv/16 md:bg-ink-inv/16"
+              tiles={MODULES.map((m, i) => ({
+                title: m.title,
+                body: m.body,
+                head: <span className="font-mono text-xs text-lime">{String(i + 1).padStart(2, "0")}</span>,
+                className:
+                  "bg-ink p-3.5 max-md:rounded-2xl max-md:border-2 max-md:border-ink-inv/16 max-md:bg-[#17171C] sm:p-5 md:p-8",
+                titleClassName: "mt-3 text-[15px] font-semibold leading-snug sm:text-lg md:mt-4 md:text-xl",
+                bodyClassName:
+                  "mt-2 text-[13px] leading-snug text-[color:var(--muted-inv)] sm:mt-3 sm:text-base sm:leading-relaxed",
+              }))}
+            />
 
-            <div className="dark-card mt-14 flex flex-col gap-8 p-8 md:flex-row md:items-center md:justify-between md:p-10">
+            <div className="dark-card mt-6 flex flex-col gap-5 p-5 sm:mt-14 sm:gap-8 sm:p-8 md:flex-row md:items-center md:justify-between md:p-10">
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.14em] text-[color:var(--muted-inv)]">
-                  Enrollment
+                  Enrolment
                 </p>
-                <p className="mt-3 text-4xl font-semibold tracking-tight">
+                <p className="mt-2 text-3xl font-semibold tracking-tight sm:mt-3 sm:text-4xl">
                   ₦{COURSE.priceNgn.toLocaleString("en-NG")}
                 </p>
                 <p className="mt-3 max-w-md text-[color:var(--muted-inv)]">
-                  Live online sessions on WhatsApp and Google Meet, plus the
-                  full prompt library. Reserve your seat in under a minute.
+                  Live online sessions on WhatsApp and Google Meet, sharper
+                  methods and tools, access to services, and the full prompt
+                  library.
                 </p>
               </div>
-              <Link href="/enroll" className="btn btn-inverse">
-                Enroll now <span aria-hidden="true">→</span>
+              <Link href="/enroll" className="btn btn-inverse w-full text-center !leading-snug md:w-auto md:shrink-0">
+                <span className="text-balance">
+                  Reserve your seat in under a minute <span aria-hidden="true">→</span>
+                </span>
               </Link>
             </div>
           </div>
         </section>
 
-        {/* ---------- AI INQUIRY ---------- */}
+        <FaqSection />
+
+        {/* ---------- NOT READY YET ---------- */}
         <section id="inquiry" className="border-t-2 border-ink bg-surface">
-          <div className="container-page section">
-            <span className="eyebrow">AI inquiry</span>
-            <h2 className="display mt-6 max-w-3xl text-[clamp(2rem,4.5vw,3.25rem)]">
-              Help us decide what Velu teaches next.
-            </h2>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[color:var(--muted)]">
-              We are compiling the skills people need most. Choose what
-              interests you, from branding and marketing to AI automation and
-              income, and tell us what you want to learn.
-            </p>
-
-            <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-              {INQUIRY_GROUPS.map((g) => (
-                <div key={g.title} className="card p-6" style={{ ["--card-accent" as string]: "var(--color-ink)" }}>
-                  <h3 className="text-lg font-semibold">{g.title}</h3>
-                  <ul className="mt-4 space-y-2 text-[color:var(--muted)]">
-                    {g.topics.map((t) => (
-                      <li key={t} className="flex gap-3 leading-snug">
-                        <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-ink" />
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+          <div className="container-page section flex flex-col items-start gap-6 md:flex-row md:gap-8 md:items-center md:justify-between">
+            <div>
+              <h2 className="display max-w-2xl text-[clamp(2rem,4.5vw,3.25rem)]">
+                Not ready to enrol yet?
+              </h2>
+              <p className="mt-3 max-w-xl text-base leading-relaxed text-[color:var(--muted)] sm:mt-5 sm:text-lg">
+                Tell us which skill you most need. We are deciding what Velu
+                teaches next, and your answer shapes it.
+              </p>
             </div>
-
-            <div className="mt-12">
-              <Link href="/inquiry" className="btn btn-primary">
-                Tell us what you want to learn <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* ---------- CLOSING CTA ---------- */}
-        <section className="border-t-2 border-ink">
-          <div className="container-page section flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
-            <h2 className="display max-w-2xl text-[clamp(2rem,4.5vw,3.25rem)]">
-              The advantage goes to people who start now.
-            </h2>
-            <Link href="/enroll" className="btn btn-lime">
-              Join {SITE.name} <span aria-hidden="true">→</span>
+            <Link href="/inquiry" className="btn btn-lime w-full text-center !leading-snug sm:w-auto md:shrink-0">
+              Tell us what you want to learn <span aria-hidden="true">→</span>
             </Link>
           </div>
         </section>

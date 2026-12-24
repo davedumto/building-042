@@ -1,23 +1,24 @@
 import Link from "next/link";
+import { MainNav } from "@/components/MainNav";
+import { MobileMenu } from "@/components/MobileMenu";
 import { SITE } from "@/lib/site";
 
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b-2 border-ink bg-paper/95 backdrop-blur-none">
-      <div className="container-page flex h-20 items-center justify-between">
-        <Link href="/" aria-label={`${SITE.name} home`} className="flex items-center">
-          <img src="/velu-logo-ink.svg" alt="Velu" className="h-9 w-auto" />
+      <div className="container-page flex h-14 items-center justify-between gap-3 md:h-20">
+        <Link href="/" aria-label={`${SITE.name} home`} className="flex items-center py-2 md:py-1">
+          <img src="/velu-logo-ink.svg" alt="Velu" className="h-7 w-auto md:h-9" />
         </Link>
 
-        <nav className="hidden items-center gap-8 text-[0.95rem] md:flex" aria-label="Main">
-          <Link href="/#about" className="nav-link">About</Link>
-          <Link href="/#founders" className="nav-link">Founders</Link>
-          <Link href="/#course" className="nav-link">The course</Link>
-        </nav>
-
-        <Link href="/enroll" className="btn btn-primary !px-5 !py-3 text-[0.95rem]">
-          Enroll now
-        </Link>
+        {/* On a phone the button and hamburger sit together; from md up the tabs take the middle. */}
+        <div className="flex items-center gap-3 md:contents">
+          <MainNav />
+          <Link href="/enroll" className="btn btn-primary btn-header">
+            Enrol now
+          </Link>
+          <MobileMenu />
+        </div>
       </div>
     </header>
   );

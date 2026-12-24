@@ -11,10 +11,13 @@ import {
   isValidHeardFrom,
   type Answers,
 } from "@/lib/quiz";
-import { sendEmail, welcomeEmail } from "@/lib/email";
+import { deliver, welcomeEmail } from "@/lib/email";
+import { dailyMailLimit } from "@/lib/inquiry-server";
+import { sendOnce } from "@/lib/mail-outbox";
 import { getSettings } from "@/lib/settings";
 import { advanceStage, trackQuizProgress } from "@/lib/funnel";
 import { Prisma } from "@prisma/client";
+import { after } from "next/server";
 
 // ============================================================
 // CAPTURE — save the lead the instant we have contact info.
@@ -205,7 +208,22 @@ export async function completeQuiz(input: {
     whatsappInvite: whatsappUrl,
     referralLink: referralUrl,
   });
-  void sendEmail({ ...msg, to: lead.email });
+  // Once per person and inside the same daily allowance as every other email,
+  // so calling this public action again and again sends nothing more.
+  after(async () => {
+    try {
+      await sendOnce(prisma, deliver, {
+        key: `welcome:${leadId}`,
+        kind: "welcome",
+        inquiryId: leadId,
+        now: new Date(),
+        dailyLimit: dailyMailLimit(),
+        build: () => ({ ...msg, to: lead.email }),
+      });
+    } catch (e) {
+      console.error("[completeQuiz] welcome email failed:", e);
+    }
+  });
 
   return {
     ok: true,

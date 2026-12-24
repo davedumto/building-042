@@ -118,16 +118,61 @@ model Enrollment {
   @@index([status])
 }
 
-// Velu — an AI inquiry: what a person wants Velu to teach.
+// Velu — an AI inquiry: what a person wants Velu to teach. Saved as they type
+// (a "draft") and marked "submitted" when they send it. Changes to these models
+// need a new SQL file in prisma/turso/.
 model Inquiry {
-  id        String   @id @default(cuid())
-  name      String
-  email     String
-  whatsapp  String?
-  topics    String   // comma-separated topic labels chosen by the person
-  notes     String?  // anything else they want to learn
-  createdAt DateTime @default(now())
+  id           String    @id @default(cuid())
+  name         String    // "" in a draft until typed
+  email        String    // "" in a draft until typed; lower-case
+  whatsapp     String?
+  topics       String    // JSON array of the topic labels chosen
+  notes        String?   // anything else they want to learn
+  createdAt    DateTime  @default(now())
+  status       String    @default("submitted") // "draft" | "submitted"
+  submittedAt  DateTime?
+  updatedAt    DateTime?
+  revenueNow   String?   // a REVENUE_RANGES value
+  revenueGoal  String?
+  helpText     String?   // what they think will help them get there
+  morningOptIn Boolean   @default(false)
+  optInAt      DateTime?
+  rev          Int       @default(0)
+  draftKeyHash String?   @unique
+  editKeyHash  String?   @unique
+  unsubToken   String?   @unique
 
   @@index([createdAt])
+  @@index([email])
   @@map("VeluInquiry")
+}
+
+// Every email sent or attempted. The key stops a message going out twice.
+model MailLog {
+  dedupeKey String   @id
+  kind      String   // "confirm" | "team" | "morning"
+  inquiryId String?
+  status    String   // "sending" | "sent" | "failed"
+  attempts  Int      @default(1)
+  error     String?
+  createdAt DateTime
+  updatedAt DateTime
+
+  @@index([status, updatedAt])
+  @@map("VeluMailLog")
+}
+
+model Unsubscribe {
+  email     String   @id
+  createdAt DateTime
+
+  @@map("VeluUnsubscribe")
+}
+
+model RateLimit {
+  key       String   @id
+  count     Int
+  expiresAt DateTime
+
+  @@map("VeluRateLimit")
 }

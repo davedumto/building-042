@@ -1,7 +1,7 @@
 import { encodeTopics, type InquiryRecord } from "./inquiry";
 
 // A stored inquiry for tests. Topics are given as a list and encoded the way
-// the server action stores them.
+// the server stores them.
 export function rec(
   over: Partial<Omit<InquiryRecord, "topics">> & { topics: string[] },
 ): InquiryRecord {
@@ -11,6 +11,13 @@ export function rec(
     email: "ada@example.com",
     whatsapp: null,
     notes: null,
+    status: "submitted",
+    submittedAt: null,
+    updatedAt: null,
+    revenueNow: null,
+    revenueGoal: null,
+    helpText: null,
+    morningOptIn: false,
     ...over,
     topics: encodeTopics(over.topics),
   };

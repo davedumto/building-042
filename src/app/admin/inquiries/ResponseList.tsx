@@ -84,7 +84,11 @@ export function ResponseList({ rows, selectedId, topicKey, query, scrollRef, onS
                     >
                       <span className={styles.rowTop}>
                         <span className={styles.rowName}>{r.name}</span>
-                        {!r.whatsapp && <span className={styles.rowFlag}>Email only</span>}
+                        {r.draft ? (
+                          <span className={`${styles.rowFlag} ${styles.draftFlag}`}>Draft</span>
+                        ) : (
+                          !r.whatsapp && <span className={styles.rowFlag}>Email only</span>
+                        )}
                         <time className={styles.rowTime} dateTime={r.sentAt}>
                           {r.daysAgo <= 1 ? r.timeLabel : r.dayLabel}
                         </time>

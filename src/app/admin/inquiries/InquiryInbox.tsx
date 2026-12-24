@@ -26,11 +26,16 @@ const DATE_RANGES = [
   { label: "Last 7 days", days: "7" },
   { label: "Last 30 days", days: "30" },
 ];
+const STATUSES = [
+  { label: "All responses", value: "" },
+  { label: "Submitted", value: "submitted" },
+  { label: "Drafts", value: "draft" },
+] as const;
 const FORM_KEYS = new Set<string>(
   INQUIRY_GROUPS.flatMap((g) => [groupKey(g.title), ...g.topics]),
 );
 
-export function InquiryInbox({ rows }: { rows: ResponseView[] }) {
+export function InquiryInbox({ rows, morningCount }: { rows: ResponseView[]; morningCount: number }) {
   const [filters, setFilters] = useState<ResponseFilters>(NO_FILTERS);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [view, setView] = useState<"people" | "summary">("people");
@@ -48,7 +53,7 @@ export function InquiryInbox({ rows }: { rows: ResponseView[] }) {
   const selected = visible.find((r) => r.id === selectedId) ?? visible[0];
   const position = selected ? visible.indexOf(selected) : -1;
   const active = hasActiveFilters(filters);
-  const latest = rows[0];
+  const latest = rows.find((r) => !r.draft); // a draft is still being typed
 
   function update(change: Partial<ResponseFilters>) {
     setFilters((current) => ({ ...current, ...change }));
@@ -128,7 +133,11 @@ export function InquiryInbox({ rows }: { rows: ResponseView[] }) {
         response={selected}
         position={position}
         count={visible.length}
-        sameEmail={rows.filter((o) => o.id !== selected.id && o.email.toLowerCase() === selected.email.toLowerCase())}
+        sameEmail={
+          selected.email
+            ? rows.filter((o) => o.id !== selected.id && o.email.toLowerCase() === selected.email.toLowerCase())
+            : []
+        }
         onBack={onBack}
         onStep={(delta) => setSelectedId(visible[position + delta].id)}
         onCopy={copy}
@@ -189,8 +198,21 @@ export function InquiryInbox({ rows }: { rows: ResponseView[] }) {
               <kbd aria-hidden="true">/</kbd>
             </label>
 
+            <label className={`${styles.select} ${styles.selectDate} ${filters.status ? styles.selectOn : ""}`}>
+              <span className="sr-only">Draft or submitted</span>
+              <select
+                className="dropdown"
+                value={filters.status}
+                onChange={(e) => update({ status: e.target.value as ResponseFilters["status"] })}
+              >
+                {STATUSES.map((s) => (
+                  <option key={s.label} value={s.value}>{s.label}</option>
+                ))}
+              </select>
+            </label>
+
             <label className={`${styles.select} ${styles.selectDate} ${filters.maxDaysAgo === null ? "" : styles.selectOn}`}>
-              <span className="sr-only">When it was sent</span>
+              <span className="sr-only">When it was saved or sent</span>
               <select
                 className="dropdown"
                 value={filters.maxDaysAgo ?? ""}
@@ -269,6 +291,7 @@ export function InquiryInbox({ rows }: { rows: ResponseView[] }) {
               visible={visible}
               base={base}
               total={rows.length}
+              morningCount={morningCount}
               topicKey={filters.topicKey}
               onPickTopic={pickTopic}
             />

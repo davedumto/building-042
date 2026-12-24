@@ -36,6 +36,13 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 58px; /* anchors stop below the sticky header */
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 82px; /* the header is taller from here up */
+  }
 }
 
 body {
@@ -57,13 +64,21 @@ body {
 
 /* ---------- layout ---------- */
 .container-page {
+  --gutter: 28px; /* space at the screen edges; swipe rows bleed into it */
   max-width: 1180px;
   margin-inline: auto;
-  padding-inline: 28px;
+  padding-inline: var(--gutter);
 }
 
 .section {
-  padding-block: clamp(72px, 9vw, 104px);
+  padding-block: clamp(44px, 9vw, 104px);
+}
+
+/* phones: give the content more of the width */
+@media (max-width: 639.98px) {
+  .container-page {
+    --gutter: 20px;
+  }
 }
 
 /* ---------- type ---------- */
@@ -78,6 +93,10 @@ body {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--label);
+}
+
+.eyebrow--dark {
+  color: var(--muted-inv);
 }
 
 .display {
@@ -100,9 +119,12 @@ body {
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.card-hover:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 10px 10px 0 0 var(--card-accent);
+/* only where there is a real pointer: a tap should not leave a card lifted */
+@media (hover: hover) {
+  .card-hover:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 10px 10px 0 0 var(--card-accent);
+  }
 }
 
 .dark-card {
@@ -125,6 +147,12 @@ body {
   line-height: 1;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+@media (max-width: 639.98px) {
+  .chip {
+    font-size: 0.75rem;
+  }
 }
 
 /* a portrait laid on the paper: slight tilt, ink frame, hard shadow */
@@ -223,6 +251,407 @@ body {
 .nav-link:hover::after,
 .nav-link:focus-visible::after {
   transform: scaleX(1);
+}
+
+/* a finger-sized (44px) target around each text link, on phones and touch screens */
+@media (pointer: coarse), (max-width: 767.98px) {
+  .nav-link::before {
+    content: '';
+    position: absolute;
+    inset: -11px -8px;
+  }
+}
+
+/* ---------- header tabs: a pill slides to where you are ---------- */
+.nav-tabs {
+  position: relative;
+}
+
+.nav-tab {
+  position: relative;
+  z-index: 1; /* above the pill */
+  border-radius: 9999px;
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .nav-tab:hover:not([aria-current]) {
+    background: rgba(13, 13, 15, 0.07);
+  }
+}
+
+.nav-pill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border: 2px solid var(--color-ink);
+  border-radius: 9999px;
+  background: var(--color-lime);
+  transition:
+    translate 0.45s cubic-bezier(0.3, 1.25, 0.5, 1),
+    width 0.45s cubic-bezier(0.3, 1.25, 0.5, 1),
+    opacity 0.2s ease,
+    scale 0.2s ease;
+}
+
+.nav-pill[data-on="false"] {
+  opacity: 0;
+  scale: 0.7;
+}
+
+/* and the first time it appears */
+@starting-style {
+  .nav-pill {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+
+/* the header's button */
+.btn-header {
+  min-height: 44px;
+  padding: 12px 20px;
+  white-space: nowrap;
+}
+
+/* finger-sized targets for the tabs on touch screens wide enough to show them */
+@media (pointer: coarse) {
+  .nav-tab::before {
+    content: '';
+    position: absolute;
+    inset: -4px 0;
+  }
+}
+
+/* phones: a slighter header, with finger-sized targets around the smaller parts */
+@media (max-width: 767.98px) {
+  .btn-header {
+    position: relative;
+    min-height: 0;
+    padding: 9px 14px;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    box-shadow: 3px 3px 0 0 var(--btn-accent);
+  }
+
+  .btn-header::before {
+    content: '';
+    position: absolute;
+    inset: -7px -4px;
+  }
+
+  .btn-header:hover {
+    box-shadow: 1px 1px 0 0 var(--btn-accent);
+  }
+
+  .btn-header:active {
+    box-shadow: none;
+  }
+}
+
+/* ---------- phone menu: a drop of ink from the top-right corner ---------- */
+.menu-button,
+.menu-close {
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+
+.menu-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-right: -8px; /* the bars line up with the page edge, not the target */
+}
+
+/* from here up the header tabs take over */
+@media (min-width: 768px) {
+  .menu-button {
+    display: none;
+  }
+}
+
+.menu-button span,
+.menu-close span {
+  height: 2.5px;
+  width: 24px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+/* no display here: a closed <dialog> must stay hidden */
+.menu-drop {
+  --r: min(95vw, 376px); /* the quarter circle's radius */
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: transparent;
+  color: var(--color-ink-inv);
+}
+
+.menu-drop::backdrop {
+  background: transparent;
+}
+
+html:has(.menu-drop[open]) {
+  overflow: hidden;
+}
+
+.menu-drop :focus-visible {
+  outline-color: var(--color-lime);
+}
+
+.menu-veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 13, 15, 0.3);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.menu-ink-x,
+.menu-ink-y,
+.menu-ripple {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--r);
+  height: var(--r);
+  transform-origin: top right;
+}
+
+.menu-ink-x {
+  pointer-events: none;
+}
+
+.menu-ink-y {
+  background: var(--color-ink);
+  /* a faint edge (as on the dark cards) so the curve still shows over a dark section */
+  border-left: 2px solid rgba(244, 243, 239, 0.2);
+  border-bottom: 2px solid rgba(244, 243, 239, 0.2);
+  border-bottom-left-radius: 100%;
+  pointer-events: auto; /* a tap on the ink is not a tap outside */
+}
+
+/* a ring that runs ahead as the drop lands, then fades */
+.menu-ripple {
+  border-bottom: 2px solid var(--color-lime);
+  border-left: 2px solid var(--color-lime);
+  border-bottom-left-radius: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.menu-close {
+  position: absolute;
+  top: 6px; /* exactly over the hamburger */
+  right: 12px;
+}
+
+@media (min-width: 640px) {
+  .menu-close {
+    right: 20px;
+  }
+}
+
+.menu-close span {
+  position: absolute;
+  top: calc(50% - 1.25px);
+  left: 10px;
+}
+
+.menu-close span:first-child {
+  rotate: 45deg;
+}
+
+.menu-close span:last-child {
+  rotate: -45deg;
+}
+
+.menu-links {
+  position: absolute;
+  top: 68px;
+  right: 28px;
+}
+
+.menu-links ul {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* where you are */
+.menu-link[aria-current] {
+  color: var(--color-lime);
+}
+
+.menu-link[aria-current]::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: currentColor;
+}
+
+.menu-link-cta {
+  margin-top: 6px;
+  min-height: 44px;
+  border-radius: 9999px;
+  background: var(--color-lime);
+  padding-inline: 18px;
+  font-size: 1rem;
+  color: var(--color-ink);
+}
+
+/* The movement. Each step between turning points eases in and out, the way a
+   spring slows as it turns back, so the drop settles rather than stops. */
+@media (prefers-reduced-motion: no-preference) {
+  .menu-drop[open] .menu-veil {
+    animation: menu-fade 0.4s ease both;
+  }
+
+  .menu-drop[open] .menu-ink-x {
+    animation: menu-pour-x 0.74s cubic-bezier(0.45, 0, 0.55, 1) both;
+  }
+
+  .menu-drop[open] .menu-ink-y {
+    animation: menu-pour-y 0.82s cubic-bezier(0.45, 0, 0.55, 1) 0.03s both;
+  }
+
+  .menu-drop[open] .menu-ripple {
+    animation: menu-ripple 0.9s cubic-bezier(0.2, 0.6, 0.3, 1) 0.14s both;
+  }
+
+  .menu-drop[open] li {
+    animation: menu-item 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+    animation-delay: calc(0.2s + var(--i) * 55ms);
+  }
+
+  .menu-drop[open] .menu-close span:first-child {
+    animation: menu-cross-a 0.45s cubic-bezier(0.3, 1.3, 0.5, 1) 0.08s both;
+  }
+
+  .menu-drop[open] .menu-close span:last-child {
+    animation: menu-cross-b 0.45s cubic-bezier(0.3, 1.3, 0.5, 1) 0.08s both;
+  }
+
+  /* closing: the words go first, the drop swells a little and is drawn back in */
+  .menu-drop[data-closing] li {
+    animation: menu-item-out 0.16s ease both;
+  }
+
+  .menu-drop[data-closing] .menu-ink-x {
+    animation: menu-drain-x 0.46s 0.05s both;
+  }
+
+  .menu-drop[data-closing] .menu-ink-y {
+    animation: menu-drain-y 0.46s both;
+  }
+
+  .menu-drop[data-closing] .menu-veil {
+    animation: menu-fade-out 0.4s ease 0.1s both;
+  }
+
+  .menu-drop[data-closing] .menu-ripple {
+    animation: none;
+  }
+
+  .menu-drop[data-closing] .menu-close {
+    animation: menu-fade-out 0.3s ease 0.14s both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-drop[open] {
+    animation: menu-fade 0.15s ease both;
+  }
+
+  .menu-drop[data-closing] {
+    animation: menu-fade-out 0.15s ease both;
+  }
+}
+
+@keyframes menu-pour-x {
+  0% { scale: 0 1; animation-timing-function: cubic-bezier(0.25, 0.6, 0.35, 1); }
+  50% { scale: 1.07 1; }
+  70% { scale: 0.965 1; }
+  86% { scale: 1.014 1; }
+  100% { scale: 1 1; }
+}
+
+@keyframes menu-pour-y {
+  0% { scale: 1 0; border-bottom-left-radius: 100%; animation-timing-function: cubic-bezier(0.3, 0.55, 0.35, 1); }
+  54% { scale: 1 1.065; border-bottom-left-radius: 88% 94%; }
+  74% { scale: 1 0.968; border-bottom-left-radius: 100%; }
+  89% { scale: 1 1.012; }
+  100% { scale: 1 1; border-bottom-left-radius: 100%; }
+}
+
+@keyframes menu-drain-x {
+  0% { scale: 1 1; animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+  24% { scale: 1.045 1; animation-timing-function: cubic-bezier(0.55, 0, 0.75, 0.4); }
+  100% { scale: 0 1; }
+}
+
+@keyframes menu-drain-y {
+  0% { scale: 1 1; animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+  24% { scale: 1 0.95; border-bottom-left-radius: 86% 92%; animation-timing-function: cubic-bezier(0.55, 0, 0.75, 0.4); }
+  100% { scale: 1 0; border-bottom-left-radius: 100%; }
+}
+
+@keyframes menu-ripple {
+  0% { scale: 0.35; opacity: 0.9; }
+  100% { scale: 1.3; opacity: 0; }
+}
+
+@keyframes menu-item {
+  from { opacity: 0; translate: 28px -10px; }
+}
+
+@keyframes menu-item-out {
+  to { opacity: 0; translate: 14px -4px; }
+}
+
+@keyframes menu-cross-a {
+  from { rotate: 0deg; translate: 0 -7.5px; }
+}
+
+@keyframes menu-cross-b {
+  from { rotate: 0deg; translate: 0 7.5px; }
+}
+
+@keyframes menu-fade {
+  from { opacity: 0; }
+}
+
+@keyframes menu-fade-out {
+  to { opacity: 0; }
 }
 
 /* ---------- form fields ---------- */
@@ -367,6 +796,306 @@ body {
   }
 }
 
+/* ---------- faces: round portraits that rise into place ---------- */
+.face {
+  display: block;
+  flex: none;
+  width: var(--size);
+  aspect-ratio: 1;
+}
+
+.face-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.face-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--color-ink);
+  border-radius: 9999px;
+  padding: 4px; /* the coloured ring */
+  background: var(--accent);
+  box-shadow: 4px 4px 0 0 var(--color-ink);
+  object-fit: cover;
+}
+
+.face-chip {
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  translate: -50% 0;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  border: 2px solid var(--color-ink);
+  border-radius: 9999px;
+  background: var(--color-surface);
+  box-shadow: 2px 2px 0 0 var(--color-ink);
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.face-chip[data-at="above"] {
+  top: -14px;
+  bottom: auto;
+}
+
+/* the home page: a row above and below the words, scattered once there is room */
+.crowd {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding-inline: 12px;
+}
+
+.crowd .face {
+  margin-top: var(--drop, 0px);
+}
+
+/* the about page: each face sits on a step of the tick */
+.climb .face {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+}
+
+.climb .face-chip[data-at="right"] {
+  bottom: 0;
+  left: 76%;
+  translate: 0 0;
+}
+
+@media (max-width: 1023.98px) {
+  .face-chip[data-at="start"] {
+    left: -4px;
+    translate: 0 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .crowd {
+    display: contents;
+  }
+
+  .crowd .face {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--size-lg);
+    margin: 0;
+  }
+
+  .face-chip[data-at="right"] {
+    bottom: 0;
+    left: 76%;
+    translate: 0 0;
+  }
+}
+
+/* Arrive from below, pop the note, then float. Nothing moves for people who
+   ask for less motion: everything is simply in place. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise-in {
+    animation: rise-in 1.15s cubic-bezier(0.2, 1.1, 0.3, 1) var(--delay, 0s) both;
+  }
+
+  .pop-in {
+    animation: pop-in 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--delay, 0s) + 1.1s) both;
+  }
+
+  .drift {
+    animation: drift calc(3.4s + var(--delay, 0s)) ease-in-out calc(var(--delay, 0s) + 1.15s) infinite alternate;
+  }
+
+  .draw-in {
+    animation: draw-in 1.3s var(--ease-snap) 0.15s both;
+  }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; translate: 0 var(--rise, 100vh); scale: 0.55; }
+  20% { opacity: 1; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; scale: 0.4; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes drift {
+  from { translate: 0 0; }
+  to { translate: 0 -8px; }
+}
+
+@keyframes draw-in {
+  from { stroke-dashoffset: 1; }
+}
+
+/* ---------- questions: a chat that shows one reply at a time ---------- */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden; /* keeps a closed answer away from screen readers */
+  transition: grid-template-rows 0.3s var(--ease-snap), visibility 0s linear 0.3s;
+}
+
+.faq-panel > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.faq-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.4s var(--ease-snap), visibility 0s;
+}
+
+/* the reply arrives: the avatar pops in, then the bubble grows out of it */
+.faq-avatar,
+.faq-answer {
+  opacity: 0;
+  transition: opacity 0.18s ease, scale 0.25s ease, translate 0.25s ease;
+}
+
+.faq-avatar {
+  scale: 0.3;
+}
+
+.faq-answer {
+  scale: 0.85;
+  translate: -10px 12px;
+  transform-origin: bottom left;
+}
+
+.faq-panel[data-open="true"] .faq-avatar {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity 0.2s ease 0.08s,
+    scale 0.4s cubic-bezier(0.3, 1.7, 0.5, 1) 0.08s;
+}
+
+.faq-panel[data-open="true"] .faq-answer {
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.25s ease 0.14s,
+    scale 0.4s cubic-bezier(0.3, 1.25, 0.5, 1) 0.14s,
+    translate 0.4s cubic-bezier(0.3, 1.25, 0.5, 1) 0.14s;
+}
+
+/* ---------- swipe rows: card sets on a phone ---------- */
+.swipe-dots {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .swipe-row {
+    display: flex;
+    gap: 14px;
+    /* run to the edges of the screen, first card still in line with the text */
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 4px var(--gutter) 14px; /* the bottom leaves room for hard shadows */
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .swipe-row > * {
+    flex: 0 0 86%; /* the rest of the width shows the next card */
+    scroll-snap-align: start;
+  }
+
+  .swipe-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .swipe-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: currentColor;
+    opacity: 0.25;
+    transition: width 0.25s var(--ease-snap), opacity 0.25s ease;
+  }
+
+  .swipe-dots span[data-on="true"] {
+    width: 22px;
+    opacity: 1;
+  }
+}
+
+/* ---------- reveal grids: cards whose text opens on a tap, on a phone ---------- */
+@media (max-width: 639.98px) {
+  .reveal-grid [data-open="false"] .reveal-body {
+    display: none;
+  }
+
+  /* the whole card is the tap target */
+  .reveal-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+  }
+
+  .reveal-button:focus-visible {
+    outline: none;
+  }
+
+  .reveal-button:focus-visible::after {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  .reveal-plus {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 9999px;
+    border: 2px solid var(--color-ink);
+    background: var(--color-lime);
+    color: var(--color-ink);
+    font-size: 18px;
+    line-height: 1;
+    transition: rotate 0.25s var(--ease-snap);
+  }
+
+  .reveal-button[aria-expanded="true"] .reveal-plus {
+    rotate: 45deg;
+  }
+}
+
+@media (max-width: 639.98px) and (prefers-reduced-motion: no-preference) {
+  .reveal-grid [data-open="true"] .reveal-body {
+    animation: reveal-in 0.25s ease both;
+  }
+
+  @keyframes reveal-in {
+    from {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+}
+
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -377,5 +1106,12 @@ body {
   *::before,
   *::after {
     transition-duration: 0.15s !important;
+  }
+
+  .faq-avatar,
+  .faq-answer {
+    scale: 1 !important;
+    translate: none !important;
+    transition-delay: 0s !important;
   }
 }

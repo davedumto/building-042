@@ -4,6 +4,7 @@ import {
   ALL_TOPICS,
   NO_FILTERS,
   dayBucket,
+  demandByRevenue,
   emailLink,
   filterBase,
   fold,
@@ -20,6 +21,7 @@ import {
   prettyPhone,
   summarize,
   toResponseView,
+  toResponseViews,
   topDemand,
   topicDemand,
   uniqueEmails,
@@ -85,7 +87,7 @@ test("toResponseView prepares a row with Lagos labels and contact links", () => 
   assert.equal(row.dayLabel, "24 Dec");
   assert.equal(row.longDayLabel, "Thu, 24 Dec 2026");
   assert.ok(row.whatsappHref!.startsWith("https://wa.me/2348012345678?text=Hi%20Ada"));
-  assert.ok(row.emailHref.startsWith("mailto:ada@example.com?subject="));
+  assert.ok(row.emailHref!.startsWith("mailto:ada@example.com?subject="));
 });
 
 test("toResponseView keeps an unusable number without a link, drops blank values, survives bad topics", () => {
@@ -260,4 +262,78 @@ test("uniqueEmails ignores case and repeats", () => {
     view({ topics: [], email: "obi@example.com" }),
   ];
   assert.deepEqual(uniqueEmails(rows), ["ada@example.com", "obi@example.com"]);
+});
+
+test("a draft is labelled, can be nameless, and is dated by its last save", () => {
+  const draft = view({ topics: [], status: "draft", name: " ", email: "", updatedAt: new Date("2026-12-23T12:00:00Z") });
+  assert.equal(draft.draft, true);
+  assert.equal(draft.name, "No name yet");
+  assert.equal(draft.emailHref, null);
+  assert.equal(draft.daysAgo, 1);
+  assert.equal(draft.greeting, "Hi, you started the Velu inquiry form.");
+  assert.equal(greetingFor("Ada Okeke", true), "Hi Ada, you started the Velu inquiry form.");
+
+  const sent = view({ topics: [], submittedAt: new Date("2026-12-22T12:00:00Z"), updatedAt: NOW });
+  assert.equal(sent.draft, false);
+  assert.equal(sent.daysAgo, 2, "a later edit does not move a submission");
+});
+
+test("toResponseView carries revenue, goal, what will help and the morning choice", () => {
+  const row = view({ topics: [], revenueNow: "none", revenueGoal: "1m-5m", helpText: "  Ads  ", morningOptIn: true });
+  assert.deepEqual(
+    [row.revenueNow, row.revenueNowLabel, row.revenueGoalLabel, row.help, row.morning],
+    ["none", "No revenue yet", "₦1m – 5m", "Ads", true],
+  );
+  const empty = view({ topics: [], helpText: "  " });
+  assert.deepEqual([empty.revenueNow, empty.revenueNowLabel, empty.help, empty.morning], ["", null, null, false]);
+  assert.equal(matchesSearch(row, "ads"), true);
+});
+
+test("the status filter separates drafts from submissions", () => {
+  const rows = [view({ topics: [] }, "sent"), view({ topics: [], status: "draft" }, "draft")];
+  assert.deepEqual(ids(filterBase(rows, filters({ status: "draft" }))), ["draft"]);
+  assert.deepEqual(ids(filterBase(rows, filters({ status: "submitted" }))), ["sent"]);
+  assert.deepEqual(ids(filterBase(rows, NO_FILTERS)), ["sent", "draft"]);
+  assert.equal(hasActiveFilters(filters({ status: "draft" })), true);
+});
+
+test("demandByRevenue lists the most wanted skills within each range that has answers", () => {
+  const rows = [
+    view({ topics: ["AI video creation", "Monetising AI skills"], revenueNow: "none" }),
+    view({ topics: ["Monetising AI skills"], revenueNow: "none" }),
+    view({ topics: ["AI video creation"], revenueNow: "5m-20m" }),
+    view({ topics: ["AI video creation"] }),
+  ];
+  const demand = demandByRevenue(rows, 1);
+  assert.deepEqual(
+    demand.map((d) => [d.label, d.responses, d.top.map((i) => [i.label, i.count])]),
+    [
+      ["No revenue yet", 2, [["Monetising AI skills", 2]]],
+      ["₦5m – 20m", 1, [["AI video creation", 1]]],
+    ],
+  );
+  assert.deepEqual(demandByRevenue([view({ topics: [] })], 3), []);
+});
+
+test("the emails to copy leave out drafts and half-typed addresses", () => {
+  const rows = [
+    view({ topics: [], email: "sent@example.com" }),
+    view({ topics: [], status: "draft", email: "draft@example.com" }),
+    view({ topics: [], email: "half@" }),
+  ];
+  assert.deepEqual(uniqueEmails(rows), ["sent@example.com"]);
+});
+
+test("rows are ordered by the time they show, not by when they were started", () => {
+  const at = (day: string) => new Date(`2026-12-${day}T12:00:00Z`);
+  const rows = toResponseViews(
+    [
+      { id: "started-early-sent-today", ...rec({ topics: [], createdAt: at("18"), submittedAt: at("24") }) },
+      { id: "sent-yesterday", ...rec({ topics: [], createdAt: at("23"), submittedAt: at("23") }) },
+      { id: "draft-touched-today", ...rec({ topics: [], status: "draft", createdAt: at("20"), updatedAt: at("24") }) },
+    ],
+    NOW,
+  );
+  assert.deepEqual(ids(rows).slice(-1), ["sent-yesterday"]);
+  assert.deepEqual(rows.map((r) => r.daysAgo), [0, 0, 1]);
 });
