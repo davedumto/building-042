@@ -6,7 +6,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b-2 border-ink bg-paper/95 backdrop-blur-none">
       <div className="container-page flex h-20 items-center justify-between">
         <Link href="/" aria-label={`${SITE.name} home`} className="flex items-center">
-          <img src="/velu-logo.svg" alt="Velu" className="h-9 w-auto" />
+          <img src="/velu-logo-ink.svg" alt="Velu" className="h-9 w-auto" />
         </Link>
 
         <nav className="hidden items-center gap-8 text-[0.95rem] md:flex" aria-label="Main">
