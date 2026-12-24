@@ -9,22 +9,26 @@ export default function LoginForm() {
   const [state, formAction, pending] = useActionState(login, initial);
 
   return (
-    <form action={formAction} className="space-y-5">
+    <form action={formAction} className="card space-y-6 p-8">
       <div>
-        <label htmlFor="password" className="field-label">
+        <label htmlFor="password" className="eyebrow">
           Password
         </label>
         <input
           id="password"
           name="password"
           type="password"
-          className="field"
+          className="field mt-3"
           autoFocus
           autoComplete="current-password"
         />
       </div>
-      {state.error && <p className="error-text">{state.error}</p>}
-      <button type="submit" className="btn btn-ink w-full" disabled={pending}>
+      {state.error && (
+        <p role="alert" className="text-coral">
+          {state.error}
+        </p>
+      )}
+      <button type="submit" className="btn btn-primary w-full disabled:opacity-60" disabled={pending}>
         {pending ? "Checking…" : "Sign in →"}
       </button>
     </form>

@@ -18,7 +18,7 @@ export async function login(
     return { error: "Wrong password." };
   }
   await createSession();
-  redirect("/admin");
+  redirect("/admin/inquiries");
 }
 
 export async function logout(): Promise<void> {

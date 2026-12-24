@@ -73,7 +73,7 @@ export function EnrollForm() {
       </div>
       <div>
         <label htmlFor="heardFrom" className="eyebrow">How did you hear about us? (optional)</label>
-        <select id="heardFrom" name="heardFrom" className="field mt-3" defaultValue="">
+        <select id="heardFrom" name="heardFrom" className="field dropdown mt-3" defaultValue="">
           <option value="">Choose one</option>
           <option value="instagram">Instagram</option>
           <option value="tiktok">TikTok</option>

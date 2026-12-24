@@ -11,7 +11,14 @@ const MAX_AGE = 60 * 60 * 12; // 12 hours
 
 function secret(): string {
   // ADMIN_TOKEN doubles as the signing secret (already required).
-  return process.env.ADMIN_TOKEN ?? "insecure-dev-secret-change-me";
+  const token = process.env.ADMIN_TOKEN;
+  if (token) return token;
+  // Without a real secret anyone could forge an admin cookie, so refuse in
+  // production rather than fall back to a value that is visible in the code.
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("ADMIN_TOKEN is not set");
+  }
+  return "insecure-dev-secret-change-me";
 }
 
 function sign(payload: string): string {
