@@ -1,29 +1,35 @@
+/* PLEASE NOTE: the font import and @import "tailwindcss" must stay first. */
+@import url('https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
 /* ============================================================
-   THE ENUGU CREATIVE MOVEMENT — "Warm Editorial" design system
-   Synthesized from bornandbredbrand.com + basecamp.agency
-   + the movement's own Gamma deck.
+   VELU — paper-brutalist system, ported from the Dumto design system.
+   Warm paper, hard ink, no blur. Depth only from hard offset shadows.
    ============================================================ */
 
 @theme {
-  /* --- Palette --- */
-  --color-base: #faf9f1; /* warm off-white canvas */
-  --color-base-deep: #f2f0e3; /* subtle raised surfaces */
-  --color-ink: #111111; /* near-black text */
-  --color-ink-soft: #3a3a36; /* softer headline ink */
-  --color-muted: #6b7280; /* support copy */
-  --color-line: #e3e0d1; /* hairline borders on cream */
+  --color-paper: #F2F1E8;      /* page ground */
+  --color-surface: #F6F5EE;    /* card fill, half-step lighter than paper */
+  --color-ink: #0D0D0F;        /* borders, headings, dark panels */
+  --color-ink-inv: #F4F3EF;    /* text on dark panels */
+  --color-lime: #C6F135;       /* Velu logo green — brand accent */
+  --color-blue: #2563EB;
+  --color-blue-lt: #60A5FA;    /* bright variant, dark panels only */
+  --color-violet: #6B5BFF;
+  --color-sky: #00A8E8;
+  --color-amber: #FFB020;
+  --color-coral: #FF5C38;
 
-  --color-green: #12b368; /* movement green — primary accent */
-  --color-green-deep: #0f9d58;
-  --color-blue: #2f6bff; /* electric blue — secondary accent */
-  --color-blue-deep: #1f4fd6;
+  --font-sans: "General Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+}
 
-  /* --- Type --- */
-  --font-display: var(--font-display), "Space Grotesk", sans-serif;
-  --font-body: var(--font-body), "Inter", sans-serif;
-  --font-mono: var(--font-mono), "JetBrains Mono", monospace;
+:root {
+  --muted: rgba(13, 13, 15, 0.8);
+  --label: rgba(13, 13, 15, 0.66);
+  --muted-inv: rgba(244, 243, 239, 0.78);
+  --ease-snap: cubic-bezier(0.22, 0.9, 0.24, 1);
 }
 
 html {
@@ -31,232 +37,227 @@ html {
 }
 
 body {
-  font-family: var(--font-body);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
-/* ---------- Display headline scale (huge, editorial) ---------- */
-.display {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 0.95;
+::selection {
+  background: var(--color-lime);
   color: var(--color-ink);
-  text-wrap: balance;
-}
-.display-xl {
-  font-size: clamp(3rem, 9vw, 7rem);
-}
-.display-lg {
-  font-size: clamp(2.25rem, 6vw, 4.5rem);
-}
-.display-md {
-  font-size: clamp(1.75rem, 4vw, 2.75rem);
 }
 
-/* ---------- Section eyebrow pill (from the deck) ---------- */
-.pill {
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* ---------- layout ---------- */
+.container-page {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: 28px;
+}
+
+.section {
+  padding-block: clamp(72px, 9vw, 104px);
+}
+
+/* ---------- type ---------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--label);
+}
+
+.display {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+/* ---------- surfaces: every shadow is hard, Npx Npx 0 0 ---------- */
+.card {
+  --card-accent: var(--color-ink);
+  background: var(--color-surface);
+  border: 2px solid var(--color-ink);
+  border-radius: 22px;
+  box-shadow: 8px 8px 0 0 var(--card-accent);
+}
+
+.card-hover {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 10px 10px 0 0 var(--card-accent);
+}
+
+.dark-card {
+  background: #17171C;
+  border: 2px solid rgba(244, 243, 239, 0.16);
+  border-radius: 28px;
+  box-shadow: 10px 10px 0 0 var(--color-lime);
+}
+
+.chip {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 9999px;
+  padding: 0.45rem 0.9rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.6875rem;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  line-height: 1;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-green-deep);
-  border: 1px solid color-mix(in srgb, var(--color-green) 45%, transparent);
-  border-radius: 999px;
-  padding: 0.4rem 0.85rem;
-  background: color-mix(in srgb, var(--color-green) 8%, transparent);
-}
-.pill-blue {
-  color: var(--color-blue-deep);
-  border-color: color-mix(in srgb, var(--color-blue) 45%, transparent);
-  background: color-mix(in srgb, var(--color-blue) 8%, transparent);
-}
-.pill-ink {
-  color: var(--color-ink);
-  border-color: color-mix(in srgb, var(--color-ink) 20%, transparent);
-  background: transparent;
 }
 
-/* ---------- The signature "Builder No." serial motif ---------- */
-.serial {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  color: var(--color-muted);
-}
-.serial strong {
-  color: var(--color-green-deep);
-  font-weight: 700;
+/* a portrait laid on the paper: slight tilt, ink frame, hard shadow */
+.portrait {
+  overflow: hidden;
+  border: 2px solid var(--color-ink);
+  border-radius: 28px;
+  background: var(--color-surface);
+  box-shadow: 12px 12px 0 0 var(--color-lime);
 }
 
-/* ---------- Buttons ---------- */
+/* ---------- buttons: hover presses INTO the page ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  font-family: var(--font-display);
+  gap: 0.5rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 16px;
+  padding: 15px 26px;
+  font-size: 1rem;
   font-weight: 600;
-  font-size: 1.05rem;
-  letter-spacing: -0.01em;
-  padding: 0.95rem 1.7rem;
-  border-radius: 999px;
+  line-height: 1;
   cursor: pointer;
-  transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
-  border: 1px solid transparent;
-  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
 }
-.btn:active {
-  transform: translateY(1px) scale(0.99);
-}
-.btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
+
 .btn-primary {
-  background: var(--color-green);
-  color: #ffffff;
-}
-.btn-primary:hover:not(:disabled) {
-  background: var(--color-green-deep);
-  transform: translateY(-2px);
-}
-.btn-ink {
+  --btn-accent: var(--color-lime);
   background: var(--color-ink);
-  color: var(--color-base);
+  color: var(--color-ink-inv);
+  box-shadow: 6px 6px 0 0 var(--btn-accent);
 }
-.btn-ink:hover:not(:disabled) {
-  transform: translateY(-2px);
+
+.btn-lime {
+  background: var(--color-lime);
+  color: var(--color-ink);
+  box-shadow: 6px 6px 0 0 var(--color-ink);
 }
-.btn-ghost {
+
+.btn-secondary {
   background: transparent;
   color: var(--color-ink);
-  border-color: var(--color-line);
-}
-.btn-ghost:hover:not(:disabled) {
-  background: var(--color-base-deep);
 }
 
-/* ---------- Form fields ---------- */
-.field-label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-  margin-bottom: 0.5rem;
+.btn-secondary:hover {
+  background: rgba(13, 13, 15, 0.06);
 }
+
+.btn-primary:hover,
+.btn-lime:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 var(--color-ink);
+}
+
+.btn-primary:hover {
+  box-shadow: 2px 2px 0 0 var(--btn-accent);
+}
+
+.btn-primary:active,
+.btn-lime:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+.btn-inverse {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: 6px 6px 0 0 var(--color-lime);
+}
+
+.btn-inverse:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 var(--color-lime);
+}
+
+/* ---------- nav links ---------- */
+.nav-link {
+  position: relative;
+  font-weight: 500;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: var(--color-ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s var(--ease-snap);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ---------- form fields ---------- */
 .field {
   width: 100%;
-  font-family: var(--font-body);
-  font-size: 1.05rem;
+  background: var(--color-surface);
+  border: 2px solid var(--color-ink);
+  border-radius: 16px;
+  padding: 14px 16px;
   color: var(--color-ink);
-  background: #ffffff;
-  border: 1px solid var(--color-line);
-  border-radius: 0.9rem;
-  padding: 0.9rem 1.05rem;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-  outline: none;
+  font-size: 1rem;
 }
+
 .field::placeholder {
-  color: color-mix(in srgb, var(--color-muted) 70%, transparent);
+  color: rgba(13, 13, 15, 0.4);
 }
+
 .field:focus {
-  border-color: var(--color-green);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-green) 18%, transparent);
-}
-.field-error {
-  border-color: #dc2626;
-}
-.error-text {
-  color: #dc2626;
-  font-size: 0.85rem;
-  margin-top: 0.4rem;
-  font-family: var(--font-body);
+  outline: none;
+  box-shadow: 4px 4px 0 0 var(--color-lime);
 }
 
-/* ---------- Selectable option (quiz answers) ---------- */
-.option {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  width: 100%;
-  text-align: left;
-  font-family: var(--font-body);
-  font-size: 1.05rem;
-  color: var(--color-ink);
-  background: #ffffff;
-  border: 1px solid var(--color-line);
-  border-radius: 1rem;
-  padding: 1.05rem 1.2rem;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-.option:hover {
-  border-color: color-mix(in srgb, var(--color-green) 55%, transparent);
-  transform: translateX(4px);
-}
-.option[data-selected="true"] {
-  border-color: var(--color-green);
-  background: color-mix(in srgb, var(--color-green) 8%, transparent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-green) 14%, transparent);
-}
-.option-key {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 1.9rem;
-  height: 1.9rem;
-  border-radius: 0.55rem;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 700;
-  background: var(--color-base-deep);
-  color: var(--color-muted);
-  transition: all 0.15s ease;
-}
-.option[data-selected="true"] .option-key {
-  background: var(--color-green);
-  color: #ffffff;
+.field-dark {
+  background: rgba(13, 13, 15, 0.6);
+  border-color: rgba(244, 243, 239, 0.22);
+  color: var(--color-ink-inv);
 }
 
-/* ---------- Utility: editorial container ---------- */
-.editorial {
-  width: 100%;
-  max-width: 1180px;
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
-}
-
-/* ---------- Progress rail ---------- */
-.rail {
-  height: 3px;
-  background: var(--color-line);
-  border-radius: 999px;
-  overflow: hidden;
-}
-.rail-fill {
-  height: 100%;
-  background: var(--color-green);
-  border-radius: 999px;
-  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.15s !important;
   }
-}
-.rise {
-  animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

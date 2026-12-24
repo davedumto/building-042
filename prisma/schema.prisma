@@ -1,4 +1,4 @@
-// The Enugu Creative Movement — data model
+// Velu — data model. The Enugu funnel models below are legacy and kept for the old /join pages.
 // Funnel: CAPTURE (lead saved instantly) -> QUALIFY (quiz) -> ROUTE -> NURTURE
 
 generator client {
@@ -97,4 +97,23 @@ model QuizAnswer {
 
   @@unique([leadId, questionKey]) // one answer per question per lead (idempotent updates)
   @@index([leadId])
+}
+
+// Velu — a course enrollment. Created when someone submits /enroll.
+// status moves PENDING -> PAID once payment is confirmed (set by hand in
+// the database for now; a payment webhook can set it later).
+model Enrollment {
+  id         String   @id @default(cuid())
+  name       String
+  email      String
+  whatsapp   String
+  heardFrom  String?
+  course     String   @default("ai-advantage")
+  amountNgn  Int
+  status     String   @default("PENDING") // PENDING | PAID
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([email, course])
+  @@index([status])
 }
