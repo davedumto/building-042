@@ -59,3 +59,59 @@ export const FOUNDERS = [
     bio: "A marketing strategist well known across Enugu, with experience working alongside the Creative Corner Summit, TEDxEnugu and Enugu Tech Fest (ETF). She brings the market-facing side of Velu: positioning, branding and getting skills into the hands of people who can use them.",
   },
 ];
+
+// Topics for the AI inquiry: what people want Velu to teach next.
+export const INQUIRY_GROUPS = [
+  {
+    title: "Branding & marketing",
+    topics: [
+      "Brand identity and positioning",
+      "AI content creation",
+      "Sales copy and irresistible offers",
+      "Social media marketing with AI",
+      "Ad creation with AI",
+    ],
+  },
+  {
+    title: "AI video",
+    topics: [
+      "AI video creation",
+      "Professional-looking ads without editing skills",
+      "Ready-to-use video prompts",
+      "Editing with CapCut and AI tools",
+    ],
+  },
+  {
+    title: "Automation & workflows",
+    topics: [
+      "AI workflows and automation",
+      "Simplifying repetitive business tasks",
+      "Building websites with AI",
+      "Connecting tools to run operations",
+    ],
+  },
+  {
+    title: "Turning skills into income",
+    topics: [
+      "Monetising AI skills",
+      "Building AI digital products",
+      "Freelancing and client work with AI",
+      "Packaging and pricing what you know",
+    ],
+  },
+  {
+    title: "Creative AI",
+    topics: [
+      "AI models and influencers",
+      "AI voice cloning",
+      "AI movies, cartoons and podcasts",
+    ],
+  },
+  {
+    title: "Prompting",
+    topics: [
+      "Mastering AI prompting",
+      "Ready-to-use prompt libraries",
+    ],
+  },
+];

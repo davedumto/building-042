@@ -117,3 +117,16 @@ model Enrollment {
   @@unique([email, course])
   @@index([status])
 }
+
+// Velu — an AI inquiry: what a person wants Velu to teach.
+model Inquiry {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  whatsapp  String?
+  topics    String   // comma-separated topic labels chosen by the person
+  notes     String?  // anything else they want to learn
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

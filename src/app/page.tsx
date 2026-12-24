@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { COURSE, FOUNDERS, MODULES, SITE } from "@/lib/site";
+import { COURSE, FOUNDERS, INQUIRY_GROUPS, MODULES, SITE } from "@/lib/site";
 
 const PILLARS = [
   {
@@ -166,6 +166,43 @@ export default function HomePage() {
               </div>
               <Link href="/enroll" className="btn btn-inverse">
                 Enroll now <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- AI INQUIRY ---------- */}
+        <section id="inquiry" className="border-t-2 border-ink bg-surface">
+          <div className="container-page section">
+            <span className="eyebrow">AI inquiry</span>
+            <h2 className="display mt-6 max-w-3xl text-[clamp(2rem,4.5vw,3.25rem)]">
+              Help us decide what Velu teaches next.
+            </h2>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[color:var(--muted)]">
+              We are compiling the skills people need most. Choose what
+              interests you, from branding and marketing to AI automation and
+              income, and tell us what you want to learn.
+            </p>
+
+            <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+              {INQUIRY_GROUPS.map((g) => (
+                <div key={g.title} className="card p-6" style={{ ["--card-accent" as string]: "var(--color-ink)" }}>
+                  <h3 className="text-lg font-semibold">{g.title}</h3>
+                  <ul className="mt-4 space-y-2 text-[color:var(--muted)]">
+                    {g.topics.map((t) => (
+                      <li key={t} className="flex gap-3 leading-snug">
+                        <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-ink" />
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-12">
+              <Link href="/inquiry" className="btn btn-primary">
+                Tell us what you want to learn <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
