@@ -69,8 +69,13 @@ export async function captureLead(input: {
   // Retry code generation on the astronomically-unlikely collision.
   for (let attempt = 0; attempt < 5; attempt++) {
     try {
+      // SQLite (Turso) has no autoincrement on non-id columns, so the
+      // builder number is assigned here. A concurrent collision on
+      // builderNo raises P2002 and the loop retries with the next number.
+      const last = await prisma.lead.aggregate({ _max: { builderNo: true } });
       const lead = await prisma.lead.create({
         data: {
+          builderNo: (last._max.builderNo ?? 0) + 1,
           name: v.value.name,
           whatsapp: v.value.whatsapp,
           email: v.value.email,
@@ -100,7 +105,7 @@ export async function captureLead(input: {
           return { ok: false, formError: "That email is already registered." };
         }
         // Duplicate referralCode: retry with a fresh code.
-        if (target.includes("referralCode")) continue;
+        if (target.includes("referralCode") || target.includes("builderNo")) continue;
       }
       console.error("[captureLead] failed:", e);
       return {

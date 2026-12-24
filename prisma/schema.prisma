@@ -6,7 +6,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
@@ -18,7 +18,7 @@ model Lead {
 
   // Signature motif: sequential "Builder No. 0042 / Enugu".
   // Auto-increment so the public counter toward the 300 cap is trustworthy.
-  builderNo Int      @unique @default(autoincrement())
+  builderNo Int      @unique
 
   // --- Captured contact (required at CAPTURE) ---
   name      String
@@ -129,4 +129,5 @@ model Inquiry {
   createdAt DateTime @default(now())
 
   @@index([createdAt])
+  @@map("VeluInquiry")
 }

@@ -2,6 +2,7 @@
 
 import { prisma } from "@/lib/db";
 import { INQUIRY_GROUPS } from "@/lib/site";
+import { encodeTopics } from "@/lib/inquiry";
 
 export interface InquiryResult {
   ok: boolean;
@@ -35,11 +36,12 @@ export async function submitInquiry(input: {
         name: name.slice(0, 120),
         email: email.slice(0, 200),
         whatsapp: whatsapp ? whatsapp.slice(0, 40) : null,
-        topics: topics.join(", "),
+        topics: encodeTopics(topics),
         notes: input.notes?.trim().slice(0, 2000) || null,
       },
     });
-  } catch {
+  } catch (e) {
+    console.error("[inquiry] save failed:", e);
     return { ok: false, error: "We could not save your response right now. Please try again shortly." };
   }
   return { ok: true };

@@ -21,6 +21,10 @@
 /build
 /dist
 
+# ---------- local sqlite ----------
+*.db
+*.db-journal
+
 # ---------- env / secrets ----------
 # Ignore all env files EXCEPT the committed template (.env.example).
 .env
