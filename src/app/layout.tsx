@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Velu · Get paid for what you’re good at",
-  description:
-    "David and Amaka here. We help you get noticed and earn more from your work, whether we do it for you or teach you how.",
+  title: SITE.title,
+  description: SITE.description,
 };
 
 export default function RootLayout({

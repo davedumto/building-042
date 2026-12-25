@@ -269,6 +269,14 @@ test("the contact links appear only once a contact link is set", () => {
   }
 });
 
+test("the first screen and the page description speak for the agency, not for a person", () => {
+  const hero = words(renderToStaticMarkup(createElement(HeroSection)));
+  for (const text of [hero, SITE.title, SITE.description]) {
+    assert.match(text, /marketing and branding agency/i);
+    assert.doesNotMatch(text, /\b(David|Amaka)\b/);
+  }
+});
+
 test("AI is not the headline: the first screen and the page descriptions leave it out", () => {
   assert.doesNotMatch(words(renderToStaticMarkup(createElement(HeroSection))), /\bAI\b/);
   assert.doesNotMatch(JSON.stringify([aboutMetadata, inquiryMetadata]), /\bAI\b/);

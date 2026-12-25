@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { AccentCard, SectionHead, accentStyle } from "@/components/Sections";
+import { AccentCard, SectionHead } from "@/components/Sections";
 import { ProblemSection } from "@/components/ProblemSection";
 import { PillarsSection } from "@/components/PillarsSection";
 import { FaqSection } from "@/components/FaqSection";
@@ -15,28 +15,6 @@ export default function HomePage() {
 
       <main className="flex-1">
         <HeroSection />
-
-        {/* ---------- TWO WAYS IN ---------- */}
-        <div className="container-page grid grid-cols-2 gap-3 pb-10 pt-2 sm:pb-20 sm:pt-4 md:gap-6">
-          <a href="#services" className="card card-hover block p-4 sm:p-8" style={accentStyle("var(--color-coral)")}>
-            <span className="eyebrow">No time?</span>
-            <span className="mt-3 block text-lg font-semibold leading-tight sm:mt-4 sm:text-2xl">
-              We’ll do it <span aria-hidden="true">→</span>
-            </span>
-            <span className="mt-3 block leading-relaxed text-[color:var(--muted)] max-md:hidden">
-              We’ll sort out your brand, website, posts and follow-ups.
-            </span>
-          </a>
-          <a href="#course" className="card card-hover block p-4 sm:p-8" style={accentStyle("var(--color-lime)")}>
-            <span className="eyebrow">Want to learn?</span>
-            <span className="mt-3 block text-lg font-semibold leading-tight sm:mt-4 sm:text-2xl">
-              Join us <span aria-hidden="true">→</span>
-            </span>
-            <span className="mt-3 block leading-relaxed text-[color:var(--muted)] max-md:hidden">
-              Live classes, including one for 2027 that you help us plan.
-            </span>
-          </a>
-        </div>
 
         <ProblemSection />
         <PillarsSection />

@@ -9,7 +9,7 @@ import { BELIEFS, FOUNDERS } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About · Velu",
   description:
-    "We’re David Ejere and Amaka Asadu. We started Velu to help talented people get noticed and get paid.",
+    "Velu is a marketing and branding agency founded by David Ejere and Amaka Asadu. We help talented people get noticed and get paid.",
 };
 
 export default function AboutPage() {
@@ -23,7 +23,7 @@ export default function AboutPage() {
           {/* on a phone the picture sits between the heading and the story */}
           <section className="container-page section grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-x-16 lg:gap-y-10">
             <div className="lg:self-end">
-              <span className="eyebrow">Hi, we’re David and Amaka</span>
+              <span className="eyebrow">About Velu</span>
               <h1 className="display mt-4 text-[clamp(2.5rem,5.5vw,4.25rem)] sm:mt-6">
                 Being good at something should pay your bills.
               </h1>

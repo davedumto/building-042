@@ -5,6 +5,10 @@
 export const SITE = {
   name: "Velu",
   tagline: "Skills that move you forward.",
+  // What the browser tab, Google and link previews show.
+  title: "Velu · Marketing and branding agency",
+  description:
+    "Velu is a marketing and branding agency for businesses and personal brands. We do the work for you, or teach you how.",
   // Where "Talk to us" goes: a https://wa.me/… or mailto:… link. Empty hides it.
   contactLink: process.env.NEXT_PUBLIC_CONTACT_LINK ?? "",
 };
