@@ -13,9 +13,9 @@ export const metadata = {
 };
 
 const INCLUDED = [
-  "Live on WhatsApp and Google Meet",
-  "Sharper methods and better tools",
-  "The full prompt library and access to services",
+  "Live classes on WhatsApp and Google Meet",
+  "Better ways to do things, and better tools to do them with",
+  "Our full prompt library and access to services",
 ];
 
 // Everything about the class: sign up at the top, the detail underneath.
@@ -38,7 +38,7 @@ export default function EnrollPage() {
               ))}
             </ul>
             <a href="#inside" className="mt-6 inline-block font-semibold underline underline-offset-4 sm:mt-8">
-              See what’s inside <span aria-hidden="true">↓</span>
+              See what you’ll learn <span aria-hidden="true">↓</span>
             </a>
           </div>
           <div id="reserve">
@@ -53,9 +53,9 @@ export default function EnrollPage() {
           <div className="container-page section">
             <SectionHead
               dark
-              eyebrow="Inside the class"
-              title="What’s inside"
-              intro="Each module ends with something you can use that week, not just a certificate."
+              eyebrow="In the class"
+              title="What we’ll cover"
+              intro="Every module ends with something you can go and use that same week."
             />
             <RevealGrid
               className="mt-6 grid grid-cols-2 gap-3 sm:mt-12 md:gap-6"
@@ -75,7 +75,7 @@ export default function EnrollPage() {
         {/* ---------- WHO IT IS FOR ---------- */}
         <section className="border-t-2 border-ink">
           <div className="container-page section">
-            <SectionHead eyebrow="Who it is for" title="Whether you are starting out or already selling" />
+            <SectionHead eyebrow="Is this for you?" title="Starting out or already selling? Both are fine." />
             <ul className="mt-8 grid grid-cols-2 gap-4 sm:mt-12 sm:gap-8">
               {AUDIENCES.map((a) => (
                 <li key={a.title}>
@@ -84,7 +84,8 @@ export default function EnrollPage() {
               ))}
             </ul>
             <p className="mt-6 max-w-2xl text-base leading-relaxed sm:mt-10 sm:text-lg">
-              Either way, the goal is the same: work that gets seen, trusted and paid.
+              Either way, we’ll teach you to sell what people actually want. Nobody buys a birthday
+              cake for the flour. They’re buying the moment everybody brings out their phones.
             </p>
           </div>
         </section>
@@ -94,9 +95,9 @@ export default function EnrollPage() {
         {/* ---------- SAVE A SEAT ---------- */}
         <section className="border-t-2 border-ink bg-surface">
           <div className="container-page section flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-            <h2 className="display max-w-xl text-[clamp(2rem,4.5vw,3.25rem)]">Save your seat.</h2>
+            <h2 className="display max-w-xl text-[clamp(2rem,4.5vw,3.25rem)]">Come learn with us.</h2>
             <a href="#reserve" className="btn btn-lime w-full text-center sm:w-auto">
-              Reserve for {COURSE_PRICE} <span aria-hidden="true">↑</span>
+              Save my seat for {COURSE_PRICE} <span aria-hidden="true">↑</span>
             </a>
           </div>
         </section>

@@ -28,9 +28,9 @@ export function EnrollForm() {
   if (done) {
     return (
       <div className="card p-8" style={{ ["--card-accent" as string]: "var(--color-lime)" }}>
-        <p className="eyebrow">{done.paid ? "Already enrolled" : "Seat reserved"}</p>
+        <p className="eyebrow">{done.paid ? "Already enrolled" : "Your seat is saved"}</p>
         <h2 className="display mt-5 text-4xl">
-          {done.paid ? "You're already in." : "Next step: complete payment."}
+          {done.paid ? "You’re already in. See you in class!" : "One last step: pay for your seat."}
         </h2>
         {!done.paid && (
           <>
@@ -43,7 +43,9 @@ export function EnrollForm() {
               </a>
             ) : (
               <p className="mt-6 rounded-2xl border-2 border-ink p-5 text-[color:var(--muted)]">
-                Online payment is being set up. Message us on WhatsApp and we will send your payment details right away.
+                {COURSE.whatsapp
+                  ? "We’re still setting up online payment. Send us a message on WhatsApp and we’ll send you the details."
+                  : "We’re still setting up online payment. We’ll send the payment details to your WhatsApp."}
               </p>
             )}
             {COURSE.whatsapp && (
@@ -95,7 +97,7 @@ export function EnrollForm() {
           {COURSE.title} · {COURSE_PRICE}
         </p>
         <button type="submit" disabled={pending} className="btn btn-primary disabled:opacity-60">
-          {pending ? "Reserving…" : "Reserve my seat"} <span aria-hidden="true">→</span>
+          {pending ? "Saving your seat…" : "Save my seat"} <span aria-hidden="true">→</span>
         </button>
       </div>
     </form>

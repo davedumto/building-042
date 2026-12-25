@@ -40,7 +40,7 @@ export function EdgeSection() {
   return (
     <section className="border-t-2 border-ink bg-ink text-ink-inv">
       <div className="container-page section">
-        <SectionHead dark eyebrow="Why Velu" title="The edge" />
+        <SectionHead dark eyebrow="Why Velu" title="What you get with us" />
         <ul className="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-6 md:grid-cols-3">
           {EDGE.map((edge, i) => {
             // On a phone the first tile runs the full width and the other two share a row.

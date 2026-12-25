@@ -19,7 +19,7 @@ export function FaqSection() {
 
       <div className="container-page section grid gap-8 lg:grid-cols-[1fr_1.5fr] lg:gap-12">
         <div className="lg:sticky lg:top-32 lg:self-start">
-          <SectionHead title="Questions you may have" />
+          <SectionHead title="Things people usually ask" />
         </div>
         <ul className="flex flex-col gap-3 sm:gap-4">
           {FAQS.map((faq, i) => {

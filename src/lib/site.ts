@@ -12,7 +12,7 @@ export const SITE = {
 export const COURSE = {
   slug: "ai-advantage",
   title: "The AI Advantage",
-  subtitle: "Build your name, market your work and sell it for what it is worth.",
+  subtitle: "Learn how to get your name out there and actually sell what you do, with AI helping you along.",
   // Stored in kobo-free naira.
   priceNgn: Number(process.env.NEXT_PUBLIC_COURSE_PRICE_NGN ?? 30000),
   // Paystack / Flutterwave / bank payment page. Empty = show WhatsApp instead.
@@ -40,22 +40,22 @@ export const FACES = {
 // "scene" picks the illustration drawn with each problem, pillar, outcome or edge.
 export const PROBLEMS = [
   {
-    text: "The people who need you have never heard of you.",
+    text: "The people who’d happily pay you don’t even know you exist yet.",
     scene: "search",
     accent: "var(--color-coral)",
   },
   {
-    text: "You sound different every time you post, so nobody remembers you.",
+    text: "You post when you remember to, and it sounds different every time.",
     scene: "posts",
     accent: "var(--color-violet)",
   },
   {
-    text: "When you stop chasing, the sales stop.",
+    text: "The week you stop following up, everything goes quiet.",
     scene: "chase",
     accent: "var(--color-amber)",
   },
   {
-    text: "Money comes in. Very little stays.",
+    text: "Money comes in, but by month end you can’t say where it went.",
     scene: "money",
     accent: "var(--color-lime)",
   },
@@ -64,26 +64,26 @@ export const PROBLEMS = [
 // What Velu works on, whether we do it for someone or teach it to them.
 export const PILLARS = [
   {
-    title: "Your brand",
-    body: "Personal or business, be the name people think of first.",
+    title: "Getting found",
+    body: "Build up your personal brand or business, so people think of you first.",
     scene: "first",
     accent: "var(--color-coral)",
   },
   {
-    title: "Your sales",
-    body: "An offer people say yes to, and posts that bring them to it.",
+    title: "Making the sale",
+    body: "We’ll work out what to offer, what to charge and what to post so people buy.",
     scene: "offer",
     accent: "var(--color-blue)",
   },
   {
-    title: "Your money",
-    body: "Price for profit, see where it goes and keep more of it.",
+    title: "Keeping the money",
+    body: "Price it so you make a profit, then keep an eye on where it all goes.",
     scene: "split",
     accent: "var(--color-lime)",
   },
   {
-    title: "Your systems",
-    body: "Follow-ups that send themselves. AI does the heavy lifting.",
+    title: "The boring admin",
+    body: "Replies and reminders that send themselves, so you’re not up doing them at night.",
     scene: "system",
     accent: "var(--color-violet)",
   },
@@ -92,23 +92,23 @@ export const PILLARS = [
 // What Velu does for clients. List only what you can actually deliver.
 export const SERVICES = [
   {
-    title: "Brand and marketing strategy",
-    body: "What to say, who to say it to, and why they should pick you.",
+    title: "Marketing plan",
+    body: "We’ll work out who you’re talking to, what to tell them and why they should pick you.",
     accent: "var(--color-coral)",
   },
   {
     title: "Websites",
-    body: "A site that makes you look as good as you are.",
+    body: "A website that looks as good as your work actually is.",
     accent: "var(--color-blue)",
   },
   {
     title: "Automation",
-    body: "Replies, follow-ups and admin that run on their own.",
+    body: "The replies and follow-ups you keep forgetting, set up to happen on their own.",
     accent: "var(--color-violet)",
   },
   {
-    title: "Writing and content",
-    body: "Words that sound like you and sell.",
+    title: "Posts and writing",
+    body: "Captions, posts and pages that sound like you actually wrote them.",
     accent: "var(--color-lime)",
   },
 ];
@@ -119,18 +119,18 @@ export const CLASSES = [
   {
     kicker: "Live class",
     title: COURSE.title,
-    body: "Build your name and sell your work, with AI on your side.",
+    body: "Learn to get your name out there and sell what you do, with AI helping you move faster.",
     note: `${COURSE_PRICE} · WhatsApp and Google Meet`,
     href: "/enroll",
-    action: "See the class",
+    action: "See what you’ll learn",
   },
   {
-    kicker: "Being built now",
+    kicker: "In the works",
     title: "The 2027 masterclass",
-    body: "Built around what held you back, so it solves your problem, not a textbook one.",
-    note: "Shaped by your answers",
+    body: "Tell us what gave you the most trouble this year and we’ll build the class around it.",
+    note: "Shaped by what you tell us",
     href: "/inquiry",
-    action: "Help shape it",
+    action: "Tell us what’s hard",
   },
 ];
 
@@ -138,32 +138,32 @@ export const CLASSES = [
 
 export const OUTCOMES = [
   {
-    title: "A clear position.",
-    body: "One sentence that tells people who you help, what you do, and why they should call you.",
+    title: "One clear line about you.",
+    body: "So people get who you help, and why they should call you, the moment they hear it.",
     scene: "position",
     accent: "var(--color-lime)",
   },
   {
-    title: "A brand people recognise.",
-    body: "A voice, look and message for your business or your own name, used the same way on every platform.",
+    title: "A brand people remember.",
+    body: "A voice and a look for your business, or your own name, that stay the same everywhere.",
     scene: "brand",
     accent: "var(--color-ink)",
   },
   {
-    title: "An offer that sells.",
-    body: "A sales page, an email sequence and a package priced to leave you a profit.",
+    title: "Something to sell.",
+    body: "A package, a sales page and a few emails, priced so you actually make money.",
     scene: "offer",
     accent: "var(--color-coral)",
   },
   {
-    title: "Content that works.",
-    body: "A month of posts and one short video ad, made faster and sharper with AI.",
+    title: "A month of posts, done.",
+    body: "Plus one short video ad, made much faster with AI.",
     scene: "content",
     accent: "var(--color-blue)",
   },
   {
-    title: "A system that runs.",
-    body: "At least one repetitive task automated, so your business keeps moving while you are busy with clients.",
+    title: "Less work by hand.",
+    body: "You’ll get at least one boring task running by itself, so things move while you’re with clients.",
     scene: "system",
     accent: "var(--color-violet)",
   },
@@ -172,61 +172,61 @@ export const OUTCOMES = [
 export const MODULES = [
   {
     title: "Your personal brand",
-    body: "Decide what you want to be known for, set up your profile, and post so the right people remember your name.",
+    body: "Decide what you want to be known for, sort out your profile and post so people remember your name.",
   },
   {
-    title: "Branding for your business",
-    body: "Position your business clearly, define your message, and build a look and tone that stays consistent everywhere.",
+    title: "Branding your business",
+    body: "Get clear on what you sell and who it’s for, then look and sound like it everywhere.",
   },
   {
     title: "Content, sales and marketing",
-    body: "Understand your customers, write offers they can't ignore, and produce content faster with AI, without losing your voice.",
+    body: "Understand your customers, write offers they want to say yes to, and post faster without losing your voice.",
   },
   {
     title: "Video and ads",
-    body: "Make professional-looking videos and ads with AI, from script to finished cut, without advanced editing skills.",
+    body: "Make videos and ads that look professional, even if you’ve never edited anything in your life.",
   },
   {
-    title: "Automation and workflows",
-    body: "Cut the repetitive work, connect your tools and run your operations with systems instead of hours.",
+    title: "Automating the boring stuff",
+    body: "Connect your tools so the repetitive work does itself and you get your time back.",
   },
   {
-    title: "Turn your skills into income",
-    body: "Package what you know, price it for profit and open new income streams.",
+    title: "Earning from what you know",
+    body: "Package it, price it so you make a profit, and find more ways to get paid for it.",
   },
   {
-    title: "Bonus: ready-to-use prompts",
-    body: "Tested prompts for content, marketing, ads and client work, so you start producing on day one.",
+    title: "Bonus: ready-made prompts",
+    body: "Prompts we’ve tested for content, marketing, ads and client work, so you can start on day one.",
   },
 ];
 
 export const AUDIENCES = [
   {
-    title: "If you are just starting out",
-    body: "You will leave with a working foundation. You will know what to say about yourself and your work, and produce real marketing from the first session, not after months of trial and error.",
+    title: "Just starting out?",
+    body: "Perfect. You’ll leave knowing what to say about your work, and you’ll be making real marketing from the very first class.",
     accent: "var(--color-lime)",
   },
   {
-    title: "If you already sell something",
-    body: "You will move past guesswork. You will learn sharper methods, work with better tools than the ones you have been using alone, and see which services can take your work further.",
+    title: "Already selling?",
+    body: "You’ll stop guessing. We’ll show you better ways to do it, better tools, and where else you can get help.",
     accent: "var(--color-ink)",
   },
 ];
 
 export const EDGE = [
   {
-    title: "Sharper methods",
-    body: "Practical techniques for producing marketing, branding and sales work that stands out, not the same posts everyone else puts up.",
+    title: "Fresh ideas",
+    body: "Ways to market and sell that don’t look like what everyone else is posting.",
     scene: "target",
   },
   {
-    title: "Better tools",
-    body: "Exposure to the tools and platforms working professionals use, with guidance on which are worth your time and money.",
+    title: "The right tools",
+    body: "We’ll show you what professionals actually use, and which ones are worth paying for.",
     scene: "tools",
   },
   {
-    title: "Access to services",
-    body: "Introductions and referrals to services that help your work reach clients and grow, including our own.",
+    title: "People who can help",
+    body: "Introductions to services that get your work in front of clients, including ours.",
     scene: "link",
   },
 ] as const;
@@ -235,18 +235,18 @@ export const EDGE = [
 
 export const BELIEFS = [
   {
-    title: "Tools are not enough",
-    body: "Access to the best tools is not enough. You need the skill to use them.",
+    title: "Tools won’t save you",
+    body: "Everybody has the same apps now. Knowing what to do with them is what makes the difference.",
     accent: "var(--color-blue)",
   },
   {
-    title: "Your name is an asset",
-    body: "People buy from people they know. A personal brand goes with you wherever you work.",
+    title: "Your name is worth money",
+    body: "People buy from people they know, and your name follows you wherever you work.",
     accent: "var(--color-violet)",
   },
   {
-    title: "Learning should pay",
-    body: "Learning should lead to income, and you should know how to look after it.",
+    title: "A class should pay you back",
+    body: "If you learn something and you’re not earning more or keeping more, what was it for?",
     accent: "var(--color-coral)",
   },
 ];
@@ -256,14 +256,14 @@ export const FOUNDERS = [
     name: "David Ejere",
     role: "Co-founder · Software engineer & public speaker",
     photo: "/david-ejere.jpg",
-    bio: "Builds websites and automated systems for clients, and uses AI daily for client work and published writing.",
+    bio: "David builds websites and automated systems for clients, and uses AI every day for that work and for published writing.",
   },
   {
     name: "Amaka Asadu",
     role: "Co-founder · Marketing strategist",
     photo: "", // put the file in public/ and name it here, e.g. "/amaka-asadu.jpg"
     // The two "Enugu" names here are events, not a statement of where Velu works.
-    bio: "Positioning, branding and market strategy. Experience working alongside the Creative Corner Summit, TEDxEnugu and Enugu Tech Fest (ETF).",
+    bio: "Amaka does positioning, branding and market strategy, and has worked alongside the Creative Corner Summit, TEDxEnugu and Enugu Tech Fest (ETF).",
   },
 ];
 
@@ -271,32 +271,32 @@ export const FOUNDERS = [
 
 export const FAQS = [
   {
-    title: "What does Velu actually do?",
-    body: "We get people and businesses known, chosen and paid. We build it for you, or teach you in live classes.",
+    title: "So what does Velu actually do?",
+    body: "We help you get noticed and get paid for what you do. Sometimes we do the work for you, sometimes we teach you, and sometimes it’s a bit of both.",
   },
   {
-    title: "Who is it for?",
-    body: "Anyone good at something who wants to earn more from it: business owners, freelancers, creators and anyone building a personal brand. Beginners welcome.",
+    title: "Is this for me?",
+    body: "If you’re good at something and want to earn more from it, yes. That could be a business, freelancing, creating content or building your personal brand. Beginners are very welcome.",
   },
   {
-    title: "What is the 2027 masterclass?",
-    body: "A class we’re building from what people tell us held them back. Add yours on the form and it shapes what we teach.",
+    title: "What’s the 2027 masterclass?",
+    body: "A class we’re planning around what people tell us they struggled with. Fill the form, and what you tick helps decide what we teach.",
   },
   {
-    title: "Is money management in The AI Advantage?",
-    body: "The class covers pricing your work. Want cash flow, budgeting and saving too? Tick them on the form: the 2027 masterclass is built from those answers.",
+    title: "Will The AI Advantage teach me to manage money?",
+    body: "Only the pricing side, so you charge enough to make a profit. If you want help with cash flow, budgeting and saving too, tick them on the form. We’re planning the 2027 masterclass from those answers.",
   },
   {
     title: "How much is The AI Advantage?",
-    body: `${COURSE_PRICE}. That’s the live sessions on WhatsApp and Google Meet, the prompt library and access to services.`,
+    body: `It’s ${COURSE_PRICE}. That covers the live classes on WhatsApp and Google Meet, our prompt library and access to services that can help you.`,
   },
   {
-    title: "Do I need to be technical?",
-    body: "No. Even the automation uses tools you can set up without code.",
+    title: "Do I need to be good with tech?",
+    body: "Not at all. Even the automation uses tools you can set up without writing any code.",
   },
   {
-    title: "Who is behind Velu?",
-    body: "Amaka Asadu, a marketing strategist, and David Ejere, a software engineer and public speaker. We teach what we use on client work.",
+    title: "Who’s behind Velu?",
+    body: "Amaka Asadu, a marketing strategist, and David Ejere, a software engineer and public speaker. We only teach things we actually use on client work.",
   },
 ];
 

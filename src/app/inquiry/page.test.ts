@@ -38,6 +38,6 @@ test("the heading stands on its own, and comes before the note and the form", ()
     assert.ok(main.includes(text), text);
     return main.indexOf(text);
   };
-  assert.ok(at("Make 2027 pay.") < at("Amaka Asadu"));
+  assert.ok(at("Let’s talk about your 2027.") < at("Amaka Asadu"));
   assert.ok(at("Amaka Asadu") < at('id="email"'));
 });

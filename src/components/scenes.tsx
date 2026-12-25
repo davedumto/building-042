@@ -3,7 +3,7 @@ import { Fragment, type ReactNode } from "react";
 // The pictures on the cards: each one shows the thing you walk away with.
 // Decoration only, so the words under a picture have to carry the meaning.
 
-const CONSISTENT_POSTS = ["Same voice.", "Same look.", "Same message."];
+const CONSISTENT_POSTS = ["Meet the maker", "How we make it", "Order yours"];
 const PACKAGE = ["Sales page", "Email sequence", "A clear price"];
 const CALENDAR = ["bg-blue", "bg-lime", "bg-surface", "bg-coral", "bg-lime", "bg-violet", "bg-surface", "bg-amber"];
 const STEPS = ["New enquiry", "Reply sent", "Follow-up booked"];

@@ -6,7 +6,7 @@ import crypto from "node:crypto";
 // No external dependency, explicit, and secure enough for a private
 // dashboard. Password + signing secret come from env.
 
-const COOKIE = "ecm_admin";
+const COOKIE = "velu_admin";
 const MAX_AGE = 60 * 60 * 12; // 12 hours
 
 function secret(): string {

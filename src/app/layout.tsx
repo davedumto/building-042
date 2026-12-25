@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Velu · Get known, chosen and paid",
+  title: "Velu · Get paid for what you’re good at",
   description:
-    "Velu gets people and businesses known, chosen and paid: brand, sales, money and systems, built for you or taught to you. Founded by Amaka Asadu and David Ejere.",
+    "David and Amaka here. We help you get noticed and earn more from your work, whether we do it for you or teach you how.",
 };
 
 export default function RootLayout({

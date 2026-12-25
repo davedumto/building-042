@@ -9,7 +9,7 @@ import { BELIEFS, FOUNDERS } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About · Velu",
   description:
-    "David Ejere and Amaka Asadu started Velu to get talented people known, chosen and paid. What we believe, and who does the work.",
+    "We’re David Ejere and Amaka Asadu. We started Velu to help talented people get noticed and get paid.",
 };
 
 export default function AboutPage() {
@@ -23,9 +23,9 @@ export default function AboutPage() {
           {/* on a phone the picture sits between the heading and the story */}
           <section className="container-page section grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-x-16 lg:gap-y-10">
             <div className="lg:self-end">
-              <span className="eyebrow">About Velu</span>
+              <span className="eyebrow">Hi, we’re David and Amaka</span>
               <h1 className="display mt-4 text-[clamp(2.5rem,5.5vw,4.25rem)] sm:mt-6">
-                Good work should pay.
+                Being good at something should pay your bills.
               </h1>
             </div>
             <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
@@ -33,14 +33,15 @@ export default function AboutPage() {
             </div>
             <div className="max-w-2xl space-y-5 text-base leading-relaxed text-[color:var(--muted)] sm:text-lg lg:self-start">
               <p>
-                David Ejere and Amaka Asadu started Velu because too many
-                talented people are underpaid. The talent is there. What’s
-                usually missing is being seen, selling well and keeping the
-                money.
+                We started Velu because so many talented people are underpaid.
+                Usually the talent isn’t the problem. Either nobody knows about
+                them, they find selling hard, or the money slips through their
+                fingers.
               </p>
               <p>
-                So we do both: we build it for our clients, and we teach it to
-                people who’d rather do it themselves.
+                So we help with that. We’ll do the marketing and tech for you if
+                you like, and if you’d rather learn to do it yourself, we’ll teach
+                you.
               </p>
             </div>
           </section>
@@ -49,7 +50,7 @@ export default function AboutPage() {
         {/* ---------- BELIEFS ---------- */}
         <section className="border-t-2 border-ink bg-surface">
           <div className="container-page section">
-            <SectionHead eyebrow="What we believe" title="Learning should change what you can do." />
+            <SectionHead eyebrow="What we believe" title="A few things we feel strongly about." />
             <div className="mt-12 grid gap-6 md:grid-cols-3">
               {BELIEFS.map((b) => (
                 <AccentCard key={b.title} {...b} />
@@ -61,7 +62,7 @@ export default function AboutPage() {
         {/* ---------- FOUNDERS ---------- */}
         <section id="founders" className="border-t-2 border-ink">
           <div className="container-page section">
-            <SectionHead eyebrow="The founders" title="Built by people doing the work" />
+            <SectionHead eyebrow="The two of us" title="We do this work ourselves." />
 
             <div className="mt-14 grid gap-10 md:grid-cols-2">
               {FOUNDERS.map((f) => (
@@ -88,7 +89,7 @@ export default function AboutPage() {
             </div>
 
             <p className="mt-14 max-w-3xl text-2xl font-semibold leading-snug tracking-tight">
-              What we teach is what we use on client work every week.
+              We only teach what we actually use with clients.
             </p>
           </div>
         </section>
@@ -97,14 +98,14 @@ export default function AboutPage() {
         <section className="border-t-2 border-ink bg-surface">
           <div className="container-page section flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
             <h2 className="display max-w-xl text-[clamp(2rem,4.5vw,3.25rem)]">
-              We’ll build it, or teach you to.
+              So, what are you working on?
             </h2>
             <div className="flex flex-wrap gap-4 md:shrink-0">
               <Link href="/inquiry" className="btn btn-lime">
-                Make 2027 pay <span aria-hidden="true">→</span>
+                Tell us about it <span aria-hidden="true">→</span>
               </Link>
               <Link href="/#services" className="btn btn-secondary">
-                See our services
+                See what we do
               </Link>
             </div>
           </div>

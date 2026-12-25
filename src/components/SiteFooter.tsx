@@ -12,8 +12,8 @@ export function SiteFooter() {
 
         <div className="flex flex-col gap-6 text-[0.95rem] md:gap-3">
           <Link href="/about" className="nav-link w-fit">About Velu</Link>
-          <Link href="/#services" className="nav-link w-fit">Our services</Link>
-          <Link href="/enroll" className="nav-link w-fit">Enrol in {COURSE.title}</Link>
+          <Link href="/#services" className="nav-link w-fit">What we do</Link>
+          <Link href="/enroll" className="nav-link w-fit">Enroll in {COURSE.title}</Link>
           {SITE.contactLink && (
             <a href={SITE.contactLink} className="nav-link w-fit">
               Talk to us

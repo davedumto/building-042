@@ -82,7 +82,7 @@ export function ProblemSection() {
   return (
     <section className="bg-ink text-ink-inv">
       <div className="container-page section">
-        <SectionHead dark eyebrow="The problem" title="So why doesn’t your bank balance show it?" />
+        <SectionHead dark eyebrow="Sound familiar?" title="So why isn’t the money showing up?" />
 
         <SwipeRow label="The problems" className="mt-8 grid gap-5 sm:mt-14 sm:gap-10 md:grid-cols-2 md:pb-8">
           {PROBLEMS.map((problem, i) => (
@@ -100,10 +100,11 @@ export function ProblemSection() {
         </SwipeRow>
 
         <div className="mt-6 rounded-[28px] bg-lime p-5 text-ink sm:mt-16 sm:p-8 md:p-12" style={{ boxShadow: "10px 10px 0 0 var(--color-coral)" }}>
-          <p className="display text-[clamp(2rem,5vw,4rem)]">It’s not your talent.</p>
+          <p className="display text-[clamp(2rem,5vw,4rem)]">Your work isn’t the problem.</p>
           <p className="mt-4 max-w-3xl text-lg font-medium leading-loose sm:mt-6 sm:text-xl md:text-2xl md:leading-loose">
-            It’s everything around it: <Fix>your brand</Fix>, <Fix>your sales</Fix>,{" "}
-            <Fix>your money</Fix> and <Fix>your systems</Fix>.
+            It’s the stuff around it that’s letting you down, like{" "}
+            <Fix>getting found</Fix>, <Fix>making the sale</Fix>,{" "}
+            <Fix>keeping the money</Fix> and <Fix>the boring admin</Fix>.
           </p>
         </div>
       </div>

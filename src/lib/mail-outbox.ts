@@ -8,7 +8,7 @@ import type { EmailMessage } from "./email";
 // ("unsure", or cut off mid-send) is left alone rather than arrive twice.
 
 export type Mailer = (message: EmailMessage) => Promise<void>; // throws on failure
-export type MailKind = "confirm" | "team" | "morning" | "welcome";
+export type MailKind = "confirm" | "team" | "morning";
 // "down": the mail server is not taking anything just now.
 export type SendResult = "sent" | "skipped" | "failed" | "down" | "limit";
 

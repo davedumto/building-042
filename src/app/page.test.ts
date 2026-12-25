@@ -52,8 +52,8 @@ test("the illustrated sections still say every line of the copy", () => {
     ...PROBLEMS.map((p) => p.text),
     ...titlesAndBodies([...PILLARS, ...SERVICES, ...CLASSES, ...FAQS]),
     ...CLASSES.flatMap((c) => [c.kicker, c.note, c.action]),
-    "It’s not your talent.",
-    "It’s everything around it: your brand, your sales, your money and your systems.",
+    "Your work isn’t the problem.",
+    "It’s the stuff around it that’s letting you down, like getting found, making the sale, keeping the money and the boring admin.",
   ];
   const onClassPage = titlesAndBodies([...OUTCOMES, ...MODULES, ...AUDIENCES, ...EDGE]);
   for (const [text, lines] of [[words(home()), onHome], [words(classPage()), onClassPage]] as const) {
@@ -91,9 +91,9 @@ test("every question is a button wired to its answer, with only the first open t
 
 test("the questions have no label above their heading, and other sections keep theirs", () => {
   const html = home();
-  assert.match(html, /<h2 [^>]*>Questions you may have<\/h2>/);
+  assert.match(html, /<h2 [^>]*>Things people usually ask<\/h2>/);
   assert.doesNotMatch(html, /class="eyebrow[^"]*">Questions</);
-  assert.match(html, /class="eyebrow">What we fix</);
+  assert.match(html, /class="eyebrow">How we help</);
 });
 
 test("only the problems swipe, with one dot per card and the first one lit", () => {
@@ -248,7 +248,7 @@ test("the calls to action lead to the form, and the class page keeps its sign-up
   assert.ok(linksIn(about()).includes("/inquiry"));
   const signUp = classPage();
   assert.match(signUp, /id="reserve"/);
-  assert.match(signUp, /<form [^>]*>.*Reserve my seat/);
+  assert.match(signUp, /<form [^>]*>.*Save my seat/);
 });
 
 test("the contact links appear only once a contact link is set", () => {
@@ -277,12 +277,19 @@ test("AI is not the headline: the first screen and the page descriptions leave i
 test("personal branding and money are part of what Velu does, and come first on the form", () => {
   const text = words(home());
   assert.match(text, /personal brand/i);
-  assert.deepEqual(PILLARS.map((p) => p.title), ["Your brand", "Your sales", "Your money", "Your systems"]);
+  assert.deepEqual(PILLARS.map((p) => p.title), ["Getting found", "Making the sale", "Keeping the money", "The boring admin"]);
   assert.deepEqual(INQUIRY_GROUPS.slice(0, 2).map((g) => g.title), ["Personal branding", "Money and finance"]);
 });
 
 test("the class is never sold as teaching money management", () => {
   assert.doesNotMatch(words(classPage()), /budget|cash flow|money management/i);
-  const answer = FAQS.find((f) => f.title === "Is money management in The AI Advantage?")!.body;
-  assert.match(answer, /^The class covers pricing your work\./);
+  const answer = FAQS.find((f) => f.title === "Will The AI Advantage teach me to manage money?")!.body;
+  assert.match(answer, /^Only the pricing side/);
+});
+
+test("enroll is spelt with two Ls wherever it shows", () => {
+  const inquiry = renderToStaticMarkup(createElement(InquiryPage));
+  for (const html of [home(), about(), classPage(), inquiry]) {
+    assert.doesNotMatch(words(html), /\benrol(?!l)/i);
+  }
 });

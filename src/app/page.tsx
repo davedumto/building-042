@@ -19,21 +19,21 @@ export default function HomePage() {
         {/* ---------- TWO WAYS IN ---------- */}
         <div className="container-page grid grid-cols-2 gap-3 pb-10 pt-2 sm:pb-20 sm:pt-4 md:gap-6">
           <a href="#services" className="card card-hover block p-4 sm:p-8" style={accentStyle("var(--color-coral)")}>
-            <span className="eyebrow">Done for you</span>
+            <span className="eyebrow">No time?</span>
             <span className="mt-3 block text-lg font-semibold leading-tight sm:mt-4 sm:text-2xl">
-              We build it <span aria-hidden="true">→</span>
+              We’ll do it <span aria-hidden="true">→</span>
             </span>
             <span className="mt-3 block leading-relaxed text-[color:var(--muted)] max-md:hidden">
-              Strategy, websites, automation and writing.
+              We’ll sort out your brand, website, posts and follow-ups.
             </span>
           </a>
           <a href="#course" className="card card-hover block p-4 sm:p-8" style={accentStyle("var(--color-lime)")}>
-            <span className="eyebrow">Learn it</span>
+            <span className="eyebrow">Want to learn?</span>
             <span className="mt-3 block text-lg font-semibold leading-tight sm:mt-4 sm:text-2xl">
-              We teach it <span aria-hidden="true">→</span>
+              Join us <span aria-hidden="true">→</span>
             </span>
             <span className="mt-3 block leading-relaxed text-[color:var(--muted)] max-md:hidden">
-              Live classes, including a 2027 masterclass shaped by you.
+              Live classes, including one for 2027 that you help us plan.
             </span>
           </a>
         </div>
@@ -44,7 +44,7 @@ export default function HomePage() {
         {/* ---------- DONE FOR YOU ---------- */}
         <section id="services" className="border-t-2 border-ink bg-surface">
           <div className="container-page section">
-            <SectionHead eyebrow="Done for you" title="Too busy to build it? We’ll build it." />
+            <SectionHead eyebrow="Done for you" title="Too much on your plate? Give some of it to us." />
             <ul className="mt-8 grid grid-cols-2 gap-4 sm:mt-12 sm:gap-8">
               {SERVICES.map((s) => (
                 <li key={s.title}>
@@ -67,7 +67,7 @@ export default function HomePage() {
         {/* ---------- LEARN IT ---------- */}
         <section id="course" className="border-t-2 border-ink bg-ink text-ink-inv">
           <div className="container-page section">
-            <SectionHead dark eyebrow="Learn it" title="Rather learn it? We’ll teach you." />
+            <SectionHead dark eyebrow="Classes" title="Rather do it yourself? Come to class." />
             <ul className="mt-8 grid gap-6 sm:mt-12 md:grid-cols-2 md:gap-8">
               {CLASSES.map((c, i) => (
                 <li key={c.title} className="dark-card flex flex-col items-start p-5 sm:p-8">
@@ -91,19 +91,20 @@ export default function HomePage() {
 
         <FaqSection />
 
-        {/* ---------- MAKE 2027 PAY ---------- */}
+        {/* ---------- YOUR 2027 ---------- */}
         <section id="inquiry" className="border-t-2 border-ink bg-surface">
           <div className="container-page section flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between md:gap-8">
             <div>
-              <h2 className="display max-w-2xl text-[clamp(2.25rem,5.5vw,4rem)]">Make 2027 pay.</h2>
+              <h2 className="display max-w-2xl text-[clamp(2.25rem,5.5vw,4rem)]">Let’s talk about your 2027.</h2>
               <p className="mt-3 max-w-xl text-base leading-relaxed text-[color:var(--muted)] sm:mt-5 sm:text-lg">
-                We’re aiming to help you grow revenue{" "}
-                <span className="whitespace-nowrap">3–5x</span>.{" "}
-                It’s an aim, not a promise. Tell us what’s in the way, and we’ll start there.
+                We want to help you grow your revenue{" "}
+                <span className="whitespace-nowrap">3 to 5 times</span>{" "}
+                next year. We can’t promise that, but it’s what we’ll be working towards with you.
+                So tell us what’s been getting in the way.
               </p>
             </div>
             <Link href="/inquiry" className="btn btn-lime w-full text-center !leading-snug sm:w-auto md:shrink-0">
-              Tell us your 2027 goal <span aria-hidden="true">→</span>
+              Tell us your goal for 2027 <span aria-hidden="true">→</span>
             </Link>
           </div>
         </section>

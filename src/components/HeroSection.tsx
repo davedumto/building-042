@@ -95,29 +95,28 @@ export function HeroSection() {
 
       <div className="container-page relative z-10 pt-6 text-center sm:pt-10 lg:pb-16 lg:pt-[188px]">
         <div className="mx-auto max-w-[42rem]">
-          <span className="chip">Brand · Sales · Money · Systems</span>
-          <h1 className="display mt-4 text-[clamp(2.5rem,11vw,4.75rem)] sm:mt-6 sm:text-[clamp(2.75rem,6vw,4.75rem)]">
+          <span className="chip">Hi, we’re Velu <span aria-hidden="true">👋</span></span>
+          <h1 className="display mt-4 text-[clamp(2.25rem,9.5vw,4.25rem)] sm:mt-6 sm:text-[clamp(2.75rem,5.5vw,4.25rem)]">
             {/* "relative" keeps the highlight below from covering these letters */}
-            <span className="relative block">You’re good.</span>
-            <span className="relative">Get </span>
+            <span className="relative">Let’s get you </span>
             <span className="bg-lime px-2">paid</span>
-            <span className="relative">{" "}like{"\u00a0"}it.</span>
+            <span className="relative">{" "}for what you’re good{"\u00a0"}at.</span>
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[color:var(--muted)] sm:mt-6 sm:text-lg">
-            Velu gets people and businesses known, chosen and paid. We build it
-            for you, or teach you how.
+            David and Amaka here. We’ll help you get noticed and earn more from
+            your work, whether we do it for you or show you how.
           </p>
           {/* full width on a phone: an easy target for a thumb */}
           <div className="mt-6 flex flex-col items-stretch gap-3 sm:mt-8 sm:flex-row sm:justify-center sm:gap-4">
             <Link href="/inquiry" className="btn btn-primary">
-              Make 2027 pay <span aria-hidden="true">→</span>
+              Tell us what you do <span aria-hidden="true">→</span>
             </Link>
             <a href="#fix" className="btn btn-secondary">
               See how we help
             </a>
           </div>
           <p className="mt-4 text-sm text-[color:var(--label)] sm:mt-5">
-            Tell us your goal. It saves as you go.
+            It only takes a few minutes, and it saves as you type.
           </p>
         </div>
       </div>

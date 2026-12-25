@@ -14,8 +14,7 @@ function siteUrl(): string {
   const production = process.env.VERCEL_PROJECT_PRODUCTION_URL;
   const url =
     process.env.SITE_URL ||
-    (production ? `https://${production}` : process.env.NEXT_PUBLIC_SITE_URL) ||
-    "http://localhost:3000";
+    (production ? `https://${production}` : "http://localhost:3000");
   return url.replace(/\/+$/, "");
 }
 

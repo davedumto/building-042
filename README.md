@@ -100,7 +100,3 @@ npm test
 
 The database tests build a temporary file from the SQL in `prisma/turso/`; they
 never touch Turso.
-
-## Legacy Enugu funnel
-`/join` and `/admin` belong to the earlier Enugu Creative Movement funnel. Their
-styles were removed in the rebrand.

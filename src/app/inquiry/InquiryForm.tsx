@@ -268,11 +268,11 @@ export function InquiryForm() {
       >
         <p className="eyebrow">Thank you</p>
         <h2 className="display mt-5 text-4xl">
-          {sent.update ? "Your answers are updated." : "Your answers are saved."}
+          {sent.update ? "Updated, thank you!" : "Got it, thank you!"}
         </h2>
         {!sent.update && (
           <p className="mt-5 text-lg leading-relaxed text-[color:var(--muted)]">
-            Check your email for a copy and your edit link.
+            Check your email. There’s a copy there, with a link if you want to change anything.
           </p>
         )}
         {sent.firstMorning && (
@@ -292,13 +292,13 @@ export function InquiryForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate>
-      <p className="eyebrow">Your answers save as you go.</p>
+      <p className="eyebrow">It saves as you go, so take your time.</p>
 
       {notice && (
         <div role="status" className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border-2 border-ink bg-surface p-4">
           <p className="font-semibold">
-            {notice === "welcome-back" && "Welcome back. Your answers are restored."}
-            {notice === "bad-link" && "That edit link didn't work. Here is a blank form."}
+            {notice === "welcome-back" && "Welcome back! We kept your answers for you."}
+            {notice === "bad-link" && "That link didn’t work, so here’s a fresh form."}
             {notice === "link-offline" && "We couldn't open your answers. Check your connection."}
           </p>
           {notice === "link-offline" && (
@@ -318,7 +318,7 @@ export function InquiryForm() {
         <div className="space-y-6">
           <div className="grid gap-6 sm:grid-cols-2">
             <div>
-              <label htmlFor="name" className="eyebrow">Full name</label>
+              <label htmlFor="name" className="eyebrow">Your name</label>
               <input {...text("name")} required autoComplete="name" className="field mt-3" placeholder="Your full name" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "name-error" : undefined} />
               {errors.name && <p id="name-error" role="alert" className="mt-2 text-coral">{errors.name}</p>}
             </div>
@@ -336,22 +336,22 @@ export function InquiryForm() {
 
         <RevenueQuestion
           name="revenueNow"
-          question="How much revenue did your business make this year?"
+          question="Roughly how much did your business make in 2026?"
           options={REVENUE_RANGES}
           value={answers.revenueNow}
           onPick={(revenueNow) => update({ revenueNow }, true)}
         />
         <RevenueQuestion
           name="revenueGoal"
-          question="How much do you want to make next year?"
+          question="And how much would you love to make in 2027?"
           options={GOAL_RANGES}
           value={answers.revenueGoal}
           onPick={(revenueGoal) => update({ revenueGoal }, true)}
         />
 
         <div>
-          <label htmlFor="helpText" className="text-xl font-semibold">What do you think will help you get there?</label>
-          <textarea {...text("helpText")} rows={4} className="field mt-4" placeholder="In your own words." />
+          <label htmlFor="helpText" className="text-xl font-semibold">What do you think it’ll take to get there?</label>
+          <textarea {...text("helpText")} rows={4} className="field mt-4" placeholder="Tell us like you’d tell a friend." />
         </div>
 
         <fieldset className="space-y-10">
@@ -376,7 +376,7 @@ export function InquiryForm() {
 
         <div>
           <label htmlFor="notes" className="eyebrow">Anything else?</label>
-          <textarea {...text("notes")} rows={4} className="field mt-3" placeholder="Describe a skill, a goal or a problem you want solved." />
+          <textarea {...text("notes")} rows={4} className="field mt-3" placeholder="A skill you want to learn, a goal, something that’s been stressing you out…" />
         </div>
 
         {!launched && (
@@ -388,8 +388,8 @@ export function InquiryForm() {
               className="mt-1 h-5 w-5 accent-ink"
             />
             <span>
-              <span className="font-semibold">Send me something every morning until you launch.</span>
-              <span className="block text-[color:var(--muted)]">You can unsubscribe any time.</span>
+              <span className="font-semibold">Send me a little something every morning until you launch.</span>
+              <span className="block text-[color:var(--muted)]">You can stop it whenever you like.</span>
             </span>
           </label>
         )}
@@ -413,7 +413,7 @@ export function InquiryForm() {
             {answers.topics.length} topic{answers.topics.length === 1 ? "" : "s"} selected
           </p>
           <button type="submit" disabled={pending} className="btn btn-primary disabled:opacity-60">
-            {pending ? "Saving…" : submitted ? "Update my answers" : "Send my choices"} <span aria-hidden="true">→</span>
+            {pending ? "Saving…" : submitted ? "Update my answers" : "Send my answers"} <span aria-hidden="true">→</span>
           </button>
         </div>
       </fieldset>

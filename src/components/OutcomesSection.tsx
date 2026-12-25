@@ -7,7 +7,7 @@ export function OutcomesSection() {
   return (
     <section className="border-t-2 border-ink bg-surface">
       <div className="container-page section">
-        <SectionHead eyebrow="Outcomes" title="What you’ll be able to do after this class" />
+        <SectionHead eyebrow="After the class" title="What you’ll walk away with" />
 
         <RevealGrid
           className="mt-8 grid grid-cols-2 gap-4 sm:mt-14 sm:gap-8 lg:grid-cols-6"

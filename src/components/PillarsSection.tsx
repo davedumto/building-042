@@ -7,7 +7,7 @@ export function PillarsSection() {
   return (
     <section id="fix">
       <div className="container-page section">
-        <SectionHead eyebrow="What we fix" title="Fix four things. Get paid." />
+        <SectionHead eyebrow="How we help" title="Here’s what we’ll sort out with you." />
 
         <ul className="mt-8 grid grid-cols-2 gap-3 sm:mt-14 sm:gap-8">
           {PILLARS.map((pillar) => (
