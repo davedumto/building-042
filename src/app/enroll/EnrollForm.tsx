@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { enroll } from "./actions";
-import { COURSE } from "@/lib/site";
+import { COURSE, COURSE_PRICE } from "@/lib/site";
 
 export function EnrollForm() {
   const [error, setError] = useState<string | null>(null);
@@ -35,7 +35,7 @@ export function EnrollForm() {
         {!done.paid && (
           <>
             <p className="mt-5 text-lg leading-relaxed text-[color:var(--muted)]">
-              Pay ₦{COURSE.priceNgn.toLocaleString("en-NG")} to confirm your place in {COURSE.title}.
+              Pay {COURSE_PRICE} to confirm your place in {COURSE.title}.
             </p>
             {COURSE.paymentLink ? (
               <a href={COURSE.paymentLink} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-8">
@@ -92,7 +92,7 @@ export function EnrollForm() {
 
       <div className="flex flex-col gap-4 border-t-2 border-ink pt-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[color:var(--muted)]">
-          {COURSE.title} · ₦{COURSE.priceNgn.toLocaleString("en-NG")}
+          {COURSE.title} · {COURSE_PRICE}
         </p>
         <button type="submit" disabled={pending} className="btn btn-primary disabled:opacity-60">
           {pending ? "Reserving…" : "Reserve my seat"} <span aria-hidden="true">→</span>

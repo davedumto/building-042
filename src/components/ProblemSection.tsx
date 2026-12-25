@@ -5,10 +5,11 @@ import { PROBLEMS } from "@/lib/site";
 
 const RIVALS = ["Another studio", "Some other freelancer", "A louder brand"];
 const FOLLOW_UPS = ["Hi! Are you still interested?", "Just checking in.", "Following up again…"];
-const AI_NOISE = [
-  { text: "New AI tool just dropped", place: "-rotate-2" },
-  { text: "10× your output", place: "ml-auto rotate-2" },
-  { text: "This changes everything", place: "ml-4 -rotate-1" },
+// Plenty comes in, little stays.
+const MONEY_BARS = [
+  { label: "Sales", bar: "w-full bg-blue" },
+  { label: "Costs", bar: "w-[86%] bg-coral" },
+  { label: "Left for you", bar: "w-[14%] bg-lime" },
 ];
 
 // A small scene that acts out each problem. They are decoration: the sentence
@@ -61,17 +62,14 @@ const SCENES: Record<(typeof PROBLEMS)[number]["scene"], ReactNode> = {
       </p>
     </div>
   ),
-  noise: (
-    <div className="flex h-full flex-col justify-center gap-2 px-5">
-      {AI_NOISE.map((note) => (
-        <p key={note.text} className={`w-fit rounded-full border-2 border-ink bg-surface px-3 py-1 text-sm font-medium ${note.place}`}>
-          ✦ {note.text}
-        </p>
+  money: (
+    <div className="flex h-full flex-col justify-center gap-4 px-5">
+      {MONEY_BARS.map(({ label, bar }) => (
+        <div key={label}>
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em]">{label}</p>
+          <span className={`mt-1.5 block h-8 rounded-lg border-2 border-ink ${bar}`} />
+        </div>
       ))}
-      <p className="mt-2 flex items-center justify-between rounded-2xl bg-ink px-4 py-3 text-ink-inv">
-        <span className="font-mono text-[11px] uppercase tracking-[0.12em]">Sales from AI</span>
-        <span className="text-4xl font-semibold leading-none text-lime">0</span>
-      </p>
     </div>
   ),
 };
@@ -84,7 +82,7 @@ export function ProblemSection() {
   return (
     <section className="bg-ink text-ink-inv">
       <div className="container-page section">
-        <SectionHead dark eyebrow="The problem" title="You are good at what you do. But:" />
+        <SectionHead dark eyebrow="The problem" title="So why doesn’t your bank balance show it?" />
 
         <SwipeRow label="The problems" className="mt-8 grid gap-5 sm:mt-14 sm:gap-10 md:grid-cols-2 md:pb-8">
           {PROBLEMS.map((problem, i) => (
@@ -102,10 +100,10 @@ export function ProblemSection() {
         </SwipeRow>
 
         <div className="mt-6 rounded-[28px] bg-lime p-5 text-ink sm:mt-16 sm:p-8 md:p-12" style={{ boxShadow: "10px 10px 0 0 var(--color-coral)" }}>
-          <p className="display text-[clamp(2rem,5vw,4rem)]">The gap is rarely talent.</p>
+          <p className="display text-[clamp(2rem,5vw,4rem)]">It’s not your talent.</p>
           <p className="mt-4 max-w-3xl text-lg font-medium leading-loose sm:mt-6 sm:text-xl md:text-2xl md:leading-loose">
-            It is <Fix>positioning</Fix>, <Fix>a clear offer</Fix>, and <Fix>a system</Fix> that works without you doing
-            everything by hand.
+            It’s everything around it: <Fix>your brand</Fix>, <Fix>your sales</Fix>,{" "}
+            <Fix>your money</Fix> and <Fix>your systems</Fix>.
           </p>
         </div>
       </div>

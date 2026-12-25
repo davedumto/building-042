@@ -1,4 +1,4 @@
-import { INQUIRY_GROUPS } from "./site";
+import { INQUIRY_GROUPS, RENAMED_TOPICS } from "./site";
 
 // The inquiry form's answers, choices and limits. Shared by the form in the
 // browser and the API on the server, so both apply the same rules.
@@ -19,6 +19,9 @@ export const GOAL_RANGES = REVENUE_RANGES.filter((r) => r.value !== "none");
 const REVENUE_VALUES = new Set<string>(REVENUE_RANGES.map((r) => r.value));
 const GOAL_VALUES = new Set<string>(GOAL_RANGES.map((r) => r.value));
 const TOPICS = new Set<string>(INQUIRY_GROUPS.flatMap((g) => g.topics));
+
+// A topic's name today, for answers given before it was renamed.
+export const currentTopic = (topic: string): string => RENAMED_TOPICS.get(topic) ?? topic;
 
 export function revenueLabel(value: string | null | undefined): string | null {
   return REVENUE_RANGES.find((r) => r.value === value)?.label ?? null;
@@ -91,7 +94,7 @@ export function cleanAnswers(input: unknown): Answers {
     revenueGoal: choice(source.revenueGoal, GOAL_VALUES),
     helpText: text("helpText"),
     topics: Array.isArray(source.topics)
-      ? [...new Set(source.topics.filter((t): t is string => typeof t === "string" && TOPICS.has(t)))]
+      ? [...new Set(source.topics.filter((t): t is string => typeof t === "string").map(currentTopic))].filter((t) => TOPICS.has(t))
       : [],
     notes: text("notes"),
     morningOptIn: source.morningOptIn === true,

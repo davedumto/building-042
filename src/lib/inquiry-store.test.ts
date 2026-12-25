@@ -103,7 +103,7 @@ describe("inquiry store", () => {
       revenueNow: "under-1m",
       revenueGoal: "5m-20m",
       helpText: "Better ads",
-      topics: ["AI video creation", "Monetising AI skills"],
+      topics: ["AI video creation", "Monetising your skills"],
       notes: "Teach me",
       morningOptIn: true,
     });

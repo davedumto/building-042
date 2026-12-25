@@ -95,28 +95,29 @@ export function HeroSection() {
 
       <div className="container-page relative z-10 pt-6 text-center sm:pt-10 lg:pb-16 lg:pt-[188px]">
         <div className="mx-auto max-w-[42rem]">
-          <span className="chip">Marketing · Branding · AI</span>
+          <span className="chip">Brand · Sales · Money · Systems</span>
           <h1 className="display mt-4 text-[clamp(2.5rem,11vw,4.75rem)] sm:mt-6 sm:text-[clamp(2.75rem,6vw,4.75rem)]">
             {/* "relative" keeps the highlight below from covering these letters */}
-            <span className="relative">Get noticed, trusted{"\u00a0"}and </span>
-            <span className="bg-lime px-2">paid.</span>
+            <span className="relative block">You’re good.</span>
+            <span className="relative">Get </span>
+            <span className="bg-lime px-2">paid</span>
+            <span className="relative">{" "}like{"\u00a0"}it.</span>
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[color:var(--muted)] sm:mt-6 sm:text-lg">
-            Velu is a marketing, branding and AI agency. We do the work for
-            clients, and we teach the skills that turn good work into income,
-            for beginners and for people already using AI.
+            Velu gets people and businesses known, chosen and paid. We build it
+            for you, or teach you how.
           </p>
           {/* full width on a phone: an easy target for a thumb */}
           <div className="mt-6 flex flex-col items-stretch gap-3 sm:mt-8 sm:flex-row sm:justify-center sm:gap-4">
-            <Link href="/enroll" className="btn btn-primary">
-              Reserve your seat <span aria-hidden="true">→</span>
+            <Link href="/inquiry" className="btn btn-primary">
+              Make 2027 pay <span aria-hidden="true">→</span>
             </Link>
-            <a href="#services" className="btn btn-secondary">
-              Work with us
+            <a href="#fix" className="btn btn-secondary">
+              See how we help
             </a>
           </div>
           <p className="mt-4 text-sm text-[color:var(--label)] sm:mt-5">
-            Live sessions on WhatsApp and Google Meet. Full prompt library included.
+            Tell us your goal. It saves as you go.
           </p>
         </div>
       </div>

@@ -1,4 +1,4 @@
-// The public marketing pages: the home page and /about.
+// The public marketing pages: the home page, /about and the class page.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
@@ -6,22 +6,28 @@ import { join } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import HomePage from "./page";
+import InquiryPage, { metadata as inquiryMetadata } from "./inquiry/page";
+import EnrollPage from "./enroll/page";
+import { HeroSection } from "@/components/HeroSection";
+import { SiteHeader } from "@/components/SiteHeader";
 import AboutPage, { metadata as aboutMetadata } from "./about/page";
 import { LINKS, SECTIONS, activeHref } from "@/components/navLinks";
 import { cardAt } from "@/components/SwipeRow";
 import { nextOpen } from "@/components/useOneOpen";
-import { AUDIENCES, EDGE, FACES, FAQS, FOUNDERS, MODULES, OUTCOMES, PROBLEMS, SERVICES, SITE, SKILLS } from "@/lib/site";
+import { AUDIENCES, CLASSES, EDGE, FACES, FAQS, FOUNDERS, INQUIRY_GROUPS, MODULES, OUTCOMES, PILLARS, PROBLEMS, SERVICES, SITE } from "@/lib/site";
 
 const home = () => renderToStaticMarkup(createElement(HomePage));
 const about = () => renderToStaticMarkup(createElement(AboutPage));
-const PAGES = { "/": home, "/about": about };
+const classPage = () => renderToStaticMarkup(createElement(EnrollPage));
+const PAGES = { "/": home, "/about": about, "/enroll": classPage };
 const inRepo = (...parts: string[]) => existsSync(join(process.cwd(), ...parts));
+const linksIn = (html: string) => [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
 
 test("every link on these pages leads somewhere", () => {
   const homeHtml = home();
   for (const [route, render] of Object.entries(PAGES)) {
     const html = render();
-    const links = [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
+    const links = linksIn(html);
     assert.ok(links.includes("/about"), `${route} does not link to the about page`);
     for (const href of links) {
       if (!href.startsWith("/") && !href.startsWith("#")) continue; // outside sites
@@ -39,21 +45,31 @@ test("every link on these pages leads somewhere", () => {
 const words = (html: string) =>
   html.replace(/<[^>]*>/g, "").replaceAll("&#x27;", "'").replaceAll("&quot;", '"').replaceAll("&amp;", "&");
 
+const titlesAndBodies = (items: readonly { title: string; body: string }[]) => items.flatMap((i) => [i.title, i.body]);
+
 test("the illustrated sections still say every line of the copy", () => {
-  const text = words(home());
-  const copy = [
+  const onHome = [
     ...PROBLEMS.map((p) => p.text),
-    ...[...OUTCOMES, ...SKILLS, ...AUDIENCES, ...EDGE, ...SERVICES, ...MODULES, ...FAQS].flatMap((item) => [item.title, item.body]),
-    "The gap is rarely talent.",
-    "It is positioning, a clear offer, and a system that works without you doing everything by hand.",
+    ...titlesAndBodies([...PILLARS, ...SERVICES, ...CLASSES, ...FAQS]),
+    ...CLASSES.flatMap((c) => [c.kicker, c.note, c.action]),
+    "It’s not your talent.",
+    "It’s everything around it: your brand, your sales, your money and your systems.",
   ];
-  for (const line of copy) assert.ok(text.includes(line), `missing: ${line}`);
+  const onClassPage = titlesAndBodies([...OUTCOMES, ...MODULES, ...AUDIENCES, ...EDGE]);
+  for (const [text, lines] of [[words(home()), onHome], [words(classPage()), onClassPage]] as const) {
+    for (const line of lines) assert.ok(text.includes(line), `missing: ${line}`);
+  }
 });
 
 test("each illustration is there and hidden from screen readers", () => {
-  const html = home();
-  for (const { scene } of [...PROBLEMS, ...OUTCOMES, ...EDGE]) {
-    assert.match(html, new RegExp(`data-scene="${scene}" aria-hidden="true"`), `no picture for ${scene}`);
+  const pictured = [
+    [home(), [...PROBLEMS, ...PILLARS]],
+    [classPage(), [...OUTCOMES, ...EDGE]],
+  ] as const;
+  for (const [html, items] of pictured) {
+    for (const { scene } of items) {
+      assert.match(html, new RegExp(`data-scene="${scene}" aria-hidden="true"`), `no picture for ${scene}`);
+    }
   }
 });
 
@@ -77,7 +93,7 @@ test("the questions have no label above their heading, and other sections keep t
   const html = home();
   assert.match(html, /<h2 [^>]*>Questions you may have<\/h2>/);
   assert.doesNotMatch(html, /class="eyebrow[^"]*">Questions</);
-  assert.match(html, /class="eyebrow">What we teach</);
+  assert.match(html, /class="eyebrow">What we fix</);
 });
 
 test("only the problems swipe, with one dot per card and the first one lit", () => {
@@ -94,16 +110,22 @@ test("only the problems swipe, with one dot per card and the first one lit", () 
 });
 
 test("every other set of cards sits two to a row on a phone", () => {
-  const lists = [...home().matchAll(/<ul class="([^"]*)"[^>]*>(.*?)<\/ul>/g)];
-  for (const items of [OUTCOMES, SKILLS, AUDIENCES, EDGE, SERVICES, MODULES]) {
-    const list = lists.find(([, , inside]) => items.every(({ title }) => inside.includes(`>${title}<`)));
-    assert.ok(list, `no list holds "${items[0].title}" and the rest of its set`);
-    assert.match(list[1], /(^| )grid-cols-2( |$)/, `"${items[0].title}": not two wide on a phone`);
+  const sets = [
+    [home(), [PILLARS, SERVICES]],
+    [classPage(), [OUTCOMES, AUDIENCES, EDGE, MODULES]],
+  ] as const;
+  for (const [html, groups] of sets) {
+    const lists = [...html.matchAll(/<ul class="([^"]*)"[^>]*>(.*?)<\/ul>/g)];
+    for (const items of groups) {
+      const list = lists.find(([, , inside]) => items.every(({ title }) => inside.includes(`>${title}<`)));
+      assert.ok(list, `no list holds "${items[0].title}" and the rest of its set`);
+      assert.match(list[1], /(^| )grid-cols-2( |$)/, `"${items[0].title}": not two wide on a phone`);
+    }
   }
 });
 
 test("a card that holds its text back on a phone has a button that says so and points at it", () => {
-  const html = home();
+  const html = classPage();
   const buttons = [...html.matchAll(/<button [^>]*class="reveal-button [^>]*>(.*?)<\/button>/g)];
   // the first outcome is full width, so its text stays showing and needs no button
   const held = [...OUTCOMES.slice(1), ...MODULES];
@@ -165,11 +187,7 @@ test("the phone menu has a button that opens it, a way to close it, and every he
     assert.ok(menu, `${route}: no menu`);
     assert.doesNotMatch(menu[0], /<dialog[^>]* open/, "the menu starts closed");
     assert.match(menu[1], /<button [^>]*aria-label="Close menu"/);
-    assert.deepEqual(
-      [...menu[1].matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]),
-      [...LINKS.map((link) => link.href), "/enroll"],
-      route,
-    );
+    assert.deepEqual(linksIn(menu[1]), [...LINKS.map((link) => link.href), "/inquiry"], route);
   }
 });
 
@@ -183,8 +201,8 @@ test("the founders are on the about page, with photos that exist", () => {
   }
 });
 
-test("every face is in public/, shown on both pages, and kept out of screen readers", () => {
-  for (const [route, render] of Object.entries(PAGES)) {
+test("every face is in public/, shown on the home and about pages, and kept out of screen readers", () => {
+  for (const [route, render] of Object.entries({ "/": home, "/about": about })) {
     const html = render();
     const images = [...html.matchAll(/<img [^>]*>/g)].map((m) => decodeURIComponent(m[0]));
     for (const photo of Object.values(FACES)) {
@@ -198,7 +216,8 @@ test("every face is in public/, shown on both pages, and kept out of screen read
 });
 
 test("the copy names no place, apart from the events on Amaka's record", () => {
-  const everything = [home(), about(), JSON.stringify(aboutMetadata)].join(" ");
+  const inquiry = renderToStaticMarkup(createElement(InquiryPage));
+  const everything = [home(), about(), classPage(), inquiry, JSON.stringify(aboutMetadata)].join(" ");
   const withoutEvents = everything.replace(/TEDxEnugu|Enugu Tech Fest/g, "");
   assert.doesNotMatch(withoutEvents, /Enugu|Nigeria|Lagos|\+234/i);
 });
@@ -210,10 +229,26 @@ test("no unfinished placeholder from the copy draft reaches a page", () => {
   }
 });
 
-test("the calls to action lead to the sign-up and the inquiry", () => {
-  assert.match(home(), /href="\/enroll"/);
-  assert.match(home(), /href="\/inquiry"/);
-  assert.match(about(), /href="\/enroll"/);
+test("the home page is about Velu: the class is one offer, not the headline", () => {
+  const hero = renderToStaticMarkup(createElement(HeroSection));
+  const header = renderToStaticMarkup(createElement(SiteHeader));
+  // the first things to tap lead to the form, never straight to a sale
+  for (const [where, html] of [["the hero", hero], ["the header", header]] as const) {
+    assert.ok(linksIn(html).includes("/inquiry"), `${where} does not lead to the form`);
+    assert.ok(!linksIn(html).includes("/enroll"), `${where} pushes the class`);
+  }
+  const page = home();
+  assert.ok(linksIn(page).includes("/enroll"), "the class is still offered");
+  assert.ok(page.indexOf('id="services"') < page.indexOf('id="course"'), "what Velu does comes first");
+  // the syllabus lives on the class page
+  for (const { title } of MODULES) assert.ok(!page.includes(`>${title}<`), `${title} is on the home page`);
+});
+
+test("the calls to action lead to the form, and the class page keeps its sign-up", () => {
+  assert.ok(linksIn(about()).includes("/inquiry"));
+  const signUp = classPage();
+  assert.match(signUp, /id="reserve"/);
+  assert.match(signUp, /<form [^>]*>.*Reserve my seat/);
 });
 
 test("the contact links appear only once a contact link is set", () => {
@@ -221,6 +256,7 @@ test("the contact links appear only once a contact link is set", () => {
   try {
     SITE.contactLink = "";
     assert.doesNotMatch(home() + about(), /Talk to us/);
+    assert.match(home(), /Tell us what you need/);
 
     SITE.contactLink = "https://wa.me/15550100";
     const html = home();
@@ -231,4 +267,22 @@ test("the contact links appear only once a contact link is set", () => {
   } finally {
     SITE.contactLink = before;
   }
+});
+
+test("AI is not the headline: the first screen and the page descriptions leave it out", () => {
+  assert.doesNotMatch(words(renderToStaticMarkup(createElement(HeroSection))), /\bAI\b/);
+  assert.doesNotMatch(JSON.stringify([aboutMetadata, inquiryMetadata]), /\bAI\b/);
+});
+
+test("personal branding and money are part of what Velu does, and come first on the form", () => {
+  const text = words(home());
+  assert.match(text, /personal brand/i);
+  assert.deepEqual(PILLARS.map((p) => p.title), ["Your brand", "Your sales", "Your money", "Your systems"]);
+  assert.deepEqual(INQUIRY_GROUPS.slice(0, 2).map((g) => g.title), ["Personal branding", "Money and finance"]);
+});
+
+test("the class is never sold as teaching money management", () => {
+  assert.doesNotMatch(words(classPage()), /budget|cash flow|money management/i);
+  const answer = FAQS.find((f) => f.title === "Is money management in The AI Advantage?")!.body;
+  assert.match(answer, /^The class covers pricing your work\./);
 });

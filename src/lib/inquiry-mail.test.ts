@@ -7,7 +7,7 @@ const ctx = { siteUrl: "https://velu.test", year: "2027" };
 const given = answers({
   name: "Ada <b>Okeke</b>",
   notes: 'Line one\nLine two & "three"',
-  topics: ["AI video creation", "Monetising AI skills"],
+  topics: ["AI video creation", "Monetising your skills"],
   revenueNow: "under-1m",
 });
 const editUrl = "https://velu.test/inquiry#edit=abc";
@@ -17,7 +17,7 @@ test("the confirmation has the answers and the edit link, in HTML and plain text
   assert.equal(mail.subject, "Your answers to Velu");
   for (const body of [mail.html, mail.text]) {
     assert.ok(body.includes(editUrl));
-    assert.ok(body.includes("AI video creation, Monetising AI skills"));
+    assert.ok(body.includes("AI video creation, Monetising your skills"));
     assert.ok(body.includes("Under ₦1m"));
     assert.ok(body.includes("© 2027 Velu"));
     assert.ok(!body.includes("Unsubscribe"));

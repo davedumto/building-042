@@ -14,8 +14,8 @@ export function SiteHeader() {
         {/* On a phone the button and hamburger sit together; from md up the tabs take the middle. */}
         <div className="flex items-center gap-3 md:contents">
           <MainNav />
-          <Link href="/enroll" className="btn btn-primary btn-header">
-            Enrol now
+          <Link href="/inquiry" className="btn btn-primary btn-header">
+            Start here
           </Link>
           <MobileMenu />
         </div>

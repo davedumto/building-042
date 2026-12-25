@@ -9,7 +9,7 @@ import { BELIEFS, FOUNDERS } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About · Velu",
   description:
-    "Velu is a marketing, branding and AI agency started by David Ejere and Amaka Asadu. What we believe, and who does the work.",
+    "David Ejere and Amaka Asadu started Velu to get talented people known, chosen and paid. What we believe, and who does the work.",
 };
 
 export default function AboutPage() {
@@ -25,7 +25,7 @@ export default function AboutPage() {
             <div className="lg:self-end">
               <span className="eyebrow">About Velu</span>
               <h1 className="display mt-4 text-[clamp(2.5rem,5.5vw,4.25rem)] sm:mt-6">
-                We help people build the skills that open doors.
+                Good work should pay.
               </h1>
             </div>
             <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
@@ -33,14 +33,14 @@ export default function AboutPage() {
             </div>
             <div className="max-w-2xl space-y-5 text-base leading-relaxed text-[color:var(--muted)] sm:text-lg lg:self-start">
               <p>
-                Velu was started by David Ejere and Amaka Asadu with a simple
-                idea: talent is common, but the right skills, taught well,
-                change what people can do.
+                David Ejere and Amaka Asadu started Velu because too many
+                talented people are underpaid. The talent is there. What’s
+                usually missing is being seen, selling well and keeping the
+                money.
               </p>
               <p>
-                We are a marketing, branding and AI agency. We do the work for
-                clients, and we teach the same skills to people who want to do
-                it themselves, so the teaching stays grounded in real work.
+                So we do both: we build it for our clients, and we teach it to
+                people who’d rather do it themselves.
               </p>
             </div>
           </section>
@@ -61,7 +61,7 @@ export default function AboutPage() {
         {/* ---------- FOUNDERS ---------- */}
         <section id="founders" className="border-t-2 border-ink">
           <div className="container-page section">
-            <SectionHead eyebrow="The founders" title="Taught by people doing the work" />
+            <SectionHead eyebrow="The founders" title="Built by people doing the work" />
 
             <div className="mt-14 grid gap-10 md:grid-cols-2">
               {FOUNDERS.map((f) => (
@@ -97,11 +97,11 @@ export default function AboutPage() {
         <section className="border-t-2 border-ink bg-surface">
           <div className="container-page section flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
             <h2 className="display max-w-xl text-[clamp(2rem,4.5vw,3.25rem)]">
-              Learn it with us, or have us do it.
+              We’ll build it, or teach you to.
             </h2>
             <div className="flex flex-wrap gap-4 md:shrink-0">
-              <Link href="/enroll" className="btn btn-lime">
-                Reserve your seat <span aria-hidden="true">→</span>
+              <Link href="/inquiry" className="btn btn-lime">
+                Make 2027 pay <span aria-hidden="true">→</span>
               </Link>
               <Link href="/#services" className="btn btn-secondary">
                 See our services

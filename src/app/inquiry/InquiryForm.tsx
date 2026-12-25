@@ -355,7 +355,7 @@ export function InquiryForm() {
         </div>
 
         <fieldset className="space-y-10">
-          <legend className="mb-8 text-xl font-semibold">Which of these does your business really need?</legend>
+          <legend className="mb-8 text-xl font-semibold">What do you need help with? Tick all that apply.</legend>
           {INQUIRY_GROUPS.map((group) => (
             <div key={group.title}>
               <h3 className="eyebrow">{group.title}</h3>

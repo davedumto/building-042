@@ -9,10 +9,12 @@ import {
   inquiryCsvRows,
   tallyTopics,
 } from "./inquiry";
+import { cleanAnswers } from "./inquiry-fields";
+import { INQUIRY_GROUPS, RENAMED_TOPICS } from "./site";
 import { rec } from "./inquiry-fixtures";
 
 test("encodeTopics and decodeTopics round-trip, including commas in labels", () => {
-  const topics = ["Monetising AI skills", "Tea, biscuits, and AI"];
+  const topics = ["Monetising your skills", "Tea, biscuits, and AI"];
   assert.deepEqual(decodeTopics(encodeTopics(topics)), topics);
 });
 
@@ -30,28 +32,28 @@ test("groupOf maps known topics to their group and unknown topics to Other", () 
 
 test("tallyTopics counts each person once per topic and sorts by popularity", () => {
   const tally = tallyTopics([
-    rec({ topics: ["AI video creation", "Monetising AI skills"] }),
+    rec({ topics: ["AI video creation", "Monetising your skills"] }),
     rec({ topics: ["AI video creation", "AI video creation"] }), // duplicate in one submission
-    rec({ topics: ["Monetising AI skills"] }),
+    rec({ topics: ["Monetising your skills"] }),
     rec({ topics: [] }),
   ]);
   assert.deepEqual(
     tally.map((t) => [t.topic, t.count]),
     [
-      // a tie: AI video comes first because it is listed first
+      // a tie: the skills topic comes first because it is listed first
+      ["Monetising your skills", 2],
       ["AI video creation", 2],
-      ["Monetising AI skills", 2],
     ],
   );
-  assert.equal(tally[0].group, "AI video");
+  assert.equal(tally[0].group, "Turning skills into income");
 });
 
 test("tallyTopics puts the more popular topic ahead of an earlier-listed one", () => {
   const tally = tallyTopics([
-    rec({ topics: ["AI video creation", "Monetising AI skills"] }),
-    rec({ topics: ["Monetising AI skills"] }),
+    rec({ topics: ["AI video creation", "Monetising your skills"] }),
+    rec({ topics: ["Monetising your skills"] }),
   ]);
-  assert.deepEqual(tally.map((t) => t.topic), ["Monetising AI skills", "AI video creation"]);
+  assert.deepEqual(tally.map((t) => t.topic), ["Monetising your skills", "AI video creation"]);
 });
 
 test("tallyTopics on no records is empty", () => {
@@ -63,7 +65,7 @@ test("inquiryCsvRows builds one row per person with every field and its status",
     rec({
       whatsapp: "+2348000000000",
       notes: "Teach me, please",
-      topics: ["AI video creation", "Ready-to-use video prompts", "Monetising AI skills"],
+      topics: ["AI video creation", "Ready-to-use video prompts", "Monetising your skills"],
       submittedAt: new Date("2026-12-24T11:00:00Z"),
       updatedAt: new Date("2026-12-24T12:00:00Z"),
       revenueNow: "none",
@@ -83,7 +85,7 @@ test("inquiryCsvRows builds one row per person with every field and its status",
     "Revenue This Year": "No revenue yet",
     "Goal For Next Year": "₦5m – 20m",
     "What Will Help": "Better ads",
-    Topics: "AI video creation; Ready-to-use video prompts; Monetising AI skills",
+    Topics: "AI video creation; Ready-to-use video prompts; Monetising your skills",
     "Topic Groups": "AI video; Turning skills into income",
     Notes: "Teach me, please",
     "Morning Emails": "Yes",
@@ -107,4 +109,23 @@ test("the finished CSV cannot run a formula typed into a field", () => {
   const csv = toCsv(INQUIRY_CSV_HEADERS, inquiryCsvRows([rec({ name: "=HYPERLINK(1)", helpText: "@cmd", topics: [] })]));
   assert.ok(csv.includes("'=HYPERLINK(1)"));
   assert.ok(csv.includes("'@cmd"));
+});
+
+test("answers given under a topic's old name are read as the new one", () => {
+  assert.deepEqual(decodeTopics('["Monetising AI skills","AI video creation"]'), [
+    "Monetising your skills",
+    "AI video creation",
+  ]);
+  // an old draft keeps its ticks when it is saved again, without doubling up
+  const saved = cleanAnswers({ topics: ["Monetising AI skills", "Monetising your skills", "Not a topic"] });
+  assert.deepEqual(saved.topics, ["Monetising your skills"]);
+});
+
+test("every rename leads to a topic on the form, and no old name is still offered", () => {
+  const offered: string[] = INQUIRY_GROUPS.flatMap((g) => g.topics);
+  assert.equal(new Set(offered).size, offered.length, "a topic is listed twice");
+  for (const [from, to] of RENAMED_TOPICS) {
+    assert.ok(offered.includes(to), `"${to}" is not on the form`);
+    assert.ok(!offered.includes(from), `"${from}" is both old and current`);
+  }
 });

@@ -1,4 +1,4 @@
-import { revenueLabel } from "./inquiry-fields";
+import { currentTopic, revenueLabel } from "./inquiry-fields";
 import { INQUIRY_GROUPS } from "./site";
 
 // Shared by the server action (write), the admin page and the CSV export
@@ -47,7 +47,7 @@ export function decodeTopics(raw: string): string[] {
   try {
     const value: unknown = JSON.parse(raw);
     return Array.isArray(value)
-      ? value.filter((t): t is string => typeof t === "string")
+      ? value.filter((t): t is string => typeof t === "string").map(currentTopic)
       : [];
   } catch {
     return [];

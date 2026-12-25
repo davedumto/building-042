@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 // being read. The others light up on their own page.
 export const LINKS = [
   { href: "/#services", label: "Services", section: "services" },
-  { href: "/#course", label: "The course", section: "course" },
+  { href: "/#course", label: "Classes", section: "course" },
   { href: "/about", label: "About" },
 ] as const;
 

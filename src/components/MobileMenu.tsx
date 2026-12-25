@@ -110,8 +110,8 @@ export function MobileMenu() {
               </li>
             ))}
             <li style={order(LINKS.length)}>
-              <Link href="/enroll" className="menu-link menu-link-cta" onClick={follow}>
-                Enrol now
+              <Link href="/inquiry" className="menu-link menu-link-cta" onClick={follow}>
+                Start here
               </Link>
             </li>
           </ul>

@@ -106,7 +106,7 @@ test("matchesTopicKey matches a topic, a whole area, or everything", () => {
   const row = view({ topics: ["AI video creation"] });
   assert.equal(matchesTopicKey(row, ""), true);
   assert.equal(matchesTopicKey(row, "AI video creation"), true);
-  assert.equal(matchesTopicKey(row, "Monetising AI skills"), false);
+  assert.equal(matchesTopicKey(row, "Monetising your skills"), false);
   assert.equal(matchesTopicKey(row, groupKey("AI video")), true);
   assert.equal(matchesTopicKey(row, groupKey("Prompting")), false);
 });
@@ -172,14 +172,14 @@ test("summarize counts the rows it is given", () => {
 
 test("topicDemand lists every topic, most picked first, ties in form order", () => {
   const demand = topicDemand([
-    view({ topics: ["Monetising AI skills", "AI video creation"] }),
-    view({ topics: ["Monetising AI skills"] }),
+    view({ topics: ["Monetising your skills", "AI video creation"] }),
+    view({ topics: ["Monetising your skills"] }),
   ]);
   assert.equal(demand.length, ALL_TOPICS.length);
   assert.deepEqual(
     demand.slice(0, 3).map((d) => [d.label, d.count]),
     [
-      ["Monetising AI skills", 2],
+      ["Monetising your skills", 2],
       ["AI video creation", 1],
       [ALL_TOPICS[0], 0],
     ],
@@ -194,7 +194,7 @@ test("topicDemand keeps topics that are no longer on the form", () => {
 test("groupDemand counts each response once per area", () => {
   const demand = groupDemand([
     view({ topics: ["AI video creation", "Ready-to-use video prompts"] }),
-    view({ topics: ["AI video creation", "Monetising AI skills"] }),
+    view({ topics: ["AI video creation", "Monetising your skills"] }),
   ]);
   assert.equal(demand.length, INQUIRY_GROUPS.length);
   assert.deepEqual(demand[0], { key: groupKey("AI video"), label: "AI video", count: 2 });
@@ -227,7 +227,7 @@ test("isRelatedKey links topics with their area in both directions", () => {
   assert.equal(isRelatedKey("AI video creation", ""), true);
   assert.equal(isRelatedKey("AI video creation", "AI video creation"), true);
   assert.equal(isRelatedKey("AI video creation", video), true);
-  assert.equal(isRelatedKey("Monetising AI skills", video), false);
+  assert.equal(isRelatedKey("Monetising your skills", video), false);
   assert.equal(isRelatedKey(video, "AI video creation"), true);
   assert.equal(isRelatedKey(groupKey("Prompting"), "AI video creation"), false);
   assert.equal(isRelatedKey("Ready-to-use video prompts", "AI video creation"), false);
@@ -235,11 +235,11 @@ test("isRelatedKey links topics with their area in both directions", () => {
 });
 
 test("leadTopic shows the topic being filtered on", () => {
-  const row = view({ topics: ["Monetising AI skills", "AI video creation"] });
-  assert.equal(leadTopic(row, ""), "Monetising AI skills");
+  const row = view({ topics: ["Monetising your skills", "AI video creation"] });
+  assert.equal(leadTopic(row, ""), "Monetising your skills");
   assert.equal(leadTopic(row, "AI video creation"), "AI video creation");
   assert.equal(leadTopic(row, groupKey("AI video")), "AI video creation");
-  assert.equal(leadTopic(row, groupKey("Prompting")), "Monetising AI skills");
+  assert.equal(leadTopic(row, groupKey("Prompting")), "Monetising your skills");
   assert.equal(leadTopic(view({ topics: [] }), ""), undefined);
 });
 
@@ -299,8 +299,8 @@ test("the status filter separates drafts from submissions", () => {
 
 test("demandByRevenue lists the most wanted skills within each range that has answers", () => {
   const rows = [
-    view({ topics: ["AI video creation", "Monetising AI skills"], revenueNow: "none" }),
-    view({ topics: ["Monetising AI skills"], revenueNow: "none" }),
+    view({ topics: ["AI video creation", "Monetising your skills"], revenueNow: "none" }),
+    view({ topics: ["Monetising your skills"], revenueNow: "none" }),
     view({ topics: ["AI video creation"], revenueNow: "5m-20m" }),
     view({ topics: ["AI video creation"] }),
   ];
@@ -308,7 +308,7 @@ test("demandByRevenue lists the most wanted skills within each range that has an
   assert.deepEqual(
     demand.map((d) => [d.label, d.responses, d.top.map((i) => [i.label, i.count])]),
     [
-      ["No revenue yet", 2, [["Monetising AI skills", 2]]],
+      ["No revenue yet", 2, [["Monetising your skills", 2]]],
       ["₦5m – 20m", 1, [["AI video creation", 1]]],
     ],
   );

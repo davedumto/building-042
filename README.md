@@ -1,8 +1,8 @@
 # Velu
 
 Skills that move you forward. A site for Velu (David Ejere and Amaka Asadu):
-about page, the AI Advantage course, and an AI inquiry that collects what
-people want to learn.
+the home and about pages, a page for the AI Advantage class, and an inquiry
+form that collects what people need help with.
 
 ## Stack
 - Next.js 16 (App Router), React 19, TypeScript, Tailwind v4
